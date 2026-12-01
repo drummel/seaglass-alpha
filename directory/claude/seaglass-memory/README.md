@@ -31,9 +31,9 @@ import that project. What Seaglass does with that data is in the
 
 ## Try it
 
-- "Check Seaglass: what time does our flight to Lisbon land?"
-- "Summarize where Tidepool stands: what's decided, what's open, and who owns what."
-- "We picked the Alfama hotel for Lisbon because it's walkable. Remember that."
+- "What does Seaglass know about me and my work so far, and what's missing that would help you most?"
+- "Save to Seaglass how I like updates: the decision first, then what's still open and who owns it."
+- "I'm starting a new project. Ask me what you should know about it, then save my answers to Seaglass."
 
 ## Support
 
