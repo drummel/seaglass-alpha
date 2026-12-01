@@ -31,9 +31,9 @@ import that project. What Seaglass does with that data is in the
 
 ## Try it
 
-- "What did we decide about the launch plan?"
-- "Remember that I prefer short status updates."
-- "What do we know about the Atlas project?"
+- "What time does our flight to Lisbon land?"
+- "Summarize where Tidepool stands: what's decided, what's open, and who owns what."
+- "We picked the Alfama hotel for Lisbon because it's walkable. Remember that."
 
 ## Support
 
