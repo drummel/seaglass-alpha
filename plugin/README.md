@@ -96,11 +96,11 @@ claude plugin uninstall seaglass@seaglass-memory-stg
 
 ### Plugin (recommended on paid plans)
 
-Open **Customize**, then **Plugins**, click **+** under Personal plugins, choose **Add marketplace** and enter the marketplace's GitHub repository (`drummel/seaglass-alpha`), then install `seaglass`. Adding the plugin does not add its connector to your Claude account: open https://get-stg.seaglassai.com/claude, which opens the add-connector dialog with Seaglass filled in, add it and approve in the browser (or use the plugin's **Connectors** tab). Skills load on the web, in the Desktop Chat tab, and in Cowork; command hooks run only where the host runs them (Cowork today), so the chat surfaces use `/recall` and `/checkpoint` instead.
+Open **Customize**, then **Plugins**, click **+** under Personal plugins, choose **Add marketplace** and enter the marketplace's GitHub repository (`drummel/seaglass-alpha`), then install `seaglass`. Adding the plugin does not add its connector to your Claude account: on the plugin's page, click **Connect** (in the header, or on the Seaglass row under **Connectors**) and approve in the browser. If you don't see it, https://get-stg.seaglassai.com/claude opens the add-connector dialog with Seaglass filled in. Skills load on the web, in the Desktop Chat tab, and in Cowork; command hooks run only where the host runs them (Cowork today), so the chat surfaces use `/recall` and `/checkpoint` instead.
 
 ### Remote connector (no plugin)
 
-Add your Seaglass server as a custom connector: **Customize**, **Connectors**, **Add custom connector**, paste `<server>/mcp`, and approve in the browser. The "Add to Claude" button on the Add an agent page prefills this for you. A connector added once reaches claude.ai, Desktop, Cowork, and mobile. No CLI, no local process. (The old one-click `.mcpb` bundle has been removed; the connector replaces it.)
+Add your Seaglass server as a custom connector: **Customize**, **Connectors**, **Add custom connector**, paste `<server>/mcp`, and approve in the browser. https://get-stg.seaglassai.com/claude opens this dialog with Seaglass filled in. A connector added once reaches claude.ai, Desktop, Cowork, and mobile. No CLI, no local process. (The old one-click `.mcpb` bundle has been removed; the connector replaces it.)
 
 ### Manual JSON config (stdio fallback)
 
