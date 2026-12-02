@@ -1,7 +1,7 @@
 # `seaglass` — Seaglass CLI
 
 Thin command-line client for the Seaglass memory layer, written in Go. It talks
-to the same `/mcp` JSON-RPC endpoint that Claude Code, Claude Desktop, Cowork,
+to the same `/mcp` JSON-RPC endpoint that Claude Code, Claude Desktop, Cursor
 and OpenClaw use, so the auth / session / tool surfaces are identical to the MCP
 plugin.
 
