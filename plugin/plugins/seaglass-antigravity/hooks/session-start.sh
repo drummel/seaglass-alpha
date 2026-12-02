@@ -7,7 +7,7 @@
 # Persists per-session state under the plugin data dir, pins CLI/stdio write
 # attribution on Claude, and states the session's transport as model-visible
 # SessionStart context: a signed-in CLI means CLI mode (the transport line, and
-# what `seaglass session start` prints: the profile and the resume briefing); anything else means the Seaglass tools, with a
+# what `seaglass session start` prints: the profile, the resume briefing and a first chat's welcome); anything else means the Seaglass tools, with a
 # pointer to start_session and, once ever, the CLI install offer. It
 # never blocks the session.
 set -uo pipefail
@@ -138,8 +138,8 @@ fi
 # CLI mode: a signed-in CLI is the transport for this session.
 TRANSPORT="The \`seaglass\` CLI is signed in here, so it is the transport for this session: run the Seaglass operations as \`seaglass\` commands, as the \`seaglass-cli\` skill spells them."
 
-# The CLI's start_session: the profile, the preferences, any setup step and the
-# resume briefing of what this agent's other chats captured, and the server
+# The CLI's start_session: the profile, the preferences, any setup step, the
+# resume briefing of what this agent's other chats captured, a first chat's welcome, and the server
 # records that this session started.
 PROFILE="$(sg_with_timeout 10 seaglass session start 2>/dev/null || true)"
 if [[ -z "$PROFILE" ]]; then
