@@ -120,20 +120,24 @@ Give the one line for the client you are running in:
   next turn. If `/mcp` does not list it, reinstall or re-enable the Seaglass
   Memory plugin.
 - **Claude Desktop, claude.ai, Cowork:** have the user open Customize, then
-  Connectors. If Seaglass is listed, they connect or reconnect it there and
-  approve in the browser. If it is not listed, give them the link
-  https://get-stg.seaglassai.com/claude as a link they can click, not as
-  code: it opens Claude's add-connector dialog with Seaglass filled in, and
-  they add it, approve in the browser, and start a new chat. If the link does
-  not open the dialog, they add a custom connector on the Connectors page with
-  `https://api-stg.seaglassai.com/mcp`. Give the link in these three apps only;
-  in any other client it is the wrong fix.
+  Plugins, then Seaglass, click **Connect** on its page, approve in the
+  browser, and start a new chat. If the plugin's page shows no Connect, have
+  them look under Customize, then Connectors: if Seaglass is listed, they
+  connect or reconnect it there and approve in the browser. If it is not
+  listed, give them the link https://get-stg.seaglassai.com/claude as
+  a link they can click, not as code: it opens Claude's add-connector dialog
+  with Seaglass filled in, and they add it, approve in the browser, and start
+  a new chat. If the link does not open the dialog, they add a custom
+  connector on the Connectors page with `https://api-stg.seaglassai.com/mcp`.
+  Give the link in these three apps only; in any other client it is the wrong
+  fix.
 
 Handling notes:
 
 - **Name the exact step in your reply.** Say `/mcp` then **Authenticate** (or
-  the link, or the Connectors page) verbatim, not "reconnect Seaglass": the
-  user may act on your message later, from a window you can't see.
+  Connect on the plugin's page, the link, or the Connectors page) verbatim, not
+  "reconnect Seaglass": the user may act on your message later, from a window
+  you can't see.
 - **A connection problem is not product feedback.** Do not call
   `send_seaglass_product_feedback`, or any other Seaglass tool, about the tools
   being unavailable; reply in text with the step.

@@ -96,7 +96,7 @@ claude plugin uninstall seaglass@seaglass-memory-stg
 
 ### Plugin (recommended on paid plans)
 
-Open **Customize**, then **Plugins**, click **+** under Personal plugins, choose **Add marketplace** and enter the marketplace's GitHub repository (`drummel/seaglass-alpha`), then install `seaglass`. Adding the plugin does not add its connector to your Claude account: on the plugin's page, click **Connect** (in the header, or on the Seaglass row under **Connectors**) and approve in the browser. If you don't see it, https://get-stg.seaglassai.com/claude opens the add-connector dialog with Seaglass filled in. Skills load on the web, in the Desktop Chat tab, and in Cowork; command hooks run only where the host runs them (Cowork today), so the chat surfaces use `/recall` and `/checkpoint` instead.
+Open **Customize**, then **Plugins**, click **+** under Personal plugins, choose **Add marketplace** and enter the marketplace's GitHub repository (`drummel/seaglass-alpha`), then install `seaglass`. Adding the plugin does not add its connector to your Claude account: on the plugin's page, click **Connect** (in the header, or on the Seaglass row under **Connectors**) and approve in the browser. If you don't see it, connect Seaglass under **Customize**, then **Connectors**, or, if it isn't listed there, open https://get-stg.seaglassai.com/claude, which opens the add-connector dialog with Seaglass filled in. Skills load on the web, in the Desktop Chat tab, and in Cowork; command hooks run only where the host runs them (Cowork today), so the chat surfaces use `/recall` and `/checkpoint` instead.
 
 ### Remote connector (no plugin)
 
