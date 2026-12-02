@@ -129,8 +129,8 @@ client is connected.
 ## If the Seaglass tools aren't available (or a call comes back unauthenticated)
 
 The Seaglass connector carries the tools.
-In Claude Code and Codex the plugin registers it; in Claude Desktop, claude.ai
-and Cowork, adding the plugin does not add the connector to the user's Claude
+In Claude Code and Codex the plugin registers it; in Claude Desktop and
+claude.ai, adding the plugin does not add the connector to the user's Claude
 account.
 When the tools (`search`, `store_memory`, `store_document`, `update_memory`,
 `reconsolidate_memory`) are not loaded, the connector was never added or never
@@ -146,7 +146,7 @@ Give the one line for the client you are running in:
   If that does not bring it back, add the connector with
   `claude mcp add --transport http seaglass-stg https://api-stg.seaglassai.com/mcp`
   and then Authenticate.
-- **Claude Desktop, claude.ai, Cowork:** have the user open Customize, then
+- **Claude Desktop, claude.ai:** have the user open Customize, then
   Plugins, then Seaglass, click **Connect** on its page, approve in the
   browser, and start a new chat. If the plugin's page shows no Connect, have
   them look under Customize, then Connectors: if Seaglass is listed, they

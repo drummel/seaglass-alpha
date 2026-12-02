@@ -4,7 +4,7 @@ Connects Claude to the Seaglass personal memory layer. Once installed, Claude au
 
 One plugin, `seaglass`, does the whole job. It bundles:
 
-- **The remote memory connector** — the plugin declares Seaglass's hosted MCP endpoint (`<server>/mcp`), and the host runs its own browser sign-in for it (the Claude chat apps add the connector separately, see [below](#install-in-claude-desktop-claudeai-and-cowork)). No local process, no token to copy. This is the full agent-facing tool surface: starting a session (`start_session`, the first call of every session, which returns the user's profile, preferences and any setup step), reading (`search`), writing (`store_memory`, `store_document`), retiring and redacting (`update_memory`), reconsolidating (`reconsolidate_memory`), reading a page's edit history (`get_page_history`),
+- **The remote memory connector** — the plugin declares Seaglass's hosted MCP endpoint (`<server>/mcp`), and the host runs its own browser sign-in for it (the Claude chat apps add the connector separately, see [below](#install-in-claude-desktop-and-claudeai)). No local process, no token to copy. This is the full agent-facing tool surface: starting a session (`start_session`, the first call of every session, which returns the user's profile, preferences and any setup step), reading (`search`), writing (`store_memory`, `store_document`), retiring and redacting (`update_memory`), reconsolidating (`reconsolidate_memory`), reading a page's edit history (`get_page_history`),
   and, while the server's transcript capture is on (it is off for now), tracing back through past sessions (`search_sessions`, `read_session`).
 - **The capture skill** (`seaglass-memory`) — teaches Claude when and how to read and write memories from conversation signals,
   how to correct what memory holds, and how to handle private content.
@@ -14,7 +14,7 @@ One plugin, `seaglass`, does the whole job. It bundles:
 
 The hooks shell out to the `seaglass` CLI, so the CLI is the plugin's second, optional prerequisite: without it the connector still works and the profile and resume briefing still arrive over MCP through `start_session`, but there is no automatic profile injection, and no transcript capture when the server turns it on.
 
-**Just want the connector?** You do not need the plugin at all. Add your Seaglass server's connector URL (`<server>/mcp`) as a custom connector in claude.ai, Claude Desktop, Cowork, Cursor, or Claude Code, approve in the browser, and `search` works. The Add an agent page in the Seaglass web app (Your agents, then Add) has one-click buttons and copyable recipes for every client.
+**Just want the connector?** You do not need the plugin at all. Add your Seaglass server's connector URL (`<server>/mcp`) as a custom connector in claude.ai, Claude Desktop, Cursor, or Claude Code, approve in the browser, and `search` works. The Add an agent page in the Seaglass web app (Your agents, then Add) has one-click buttons and copyable recipes for every client.
 
 A second plugin, `plugin/plugins/seaglass-hermes/`, is for the [Hermes](https://github.com/NousResearch/hermes-agent) agent. Hermes does not read Claude marketplaces, so `marketplace.json` lists only `seaglass`; Hermes installs the folder directly with `hermes plugins install drummel/seaglass-alpha/plugin/plugins/seaglass-hermes --enable`. Its README has the full setup.
 
@@ -92,15 +92,15 @@ Older installs under the pre-rename names (`seaglass-memory@seaglass-memory-plug
 claude plugin uninstall seaglass@seaglass-memory-stg
 ```
 
-## Install in Claude Desktop, claude.ai, and Cowork
+## Install in Claude Desktop and claude.ai
 
 ### Plugin (recommended on paid plans)
 
-Open **Customize**, then **Plugins**, click **+** under Personal plugins, choose **Add marketplace** and enter the marketplace's GitHub repository (`drummel/seaglass-alpha`), then install `seaglass`. Adding the plugin does not add its connector to your Claude account: on the plugin's page, click **Connect** (in the header, or on the Seaglass row under **Connectors**) and approve in the browser. If you don't see it, connect Seaglass under **Customize**, then **Connectors**, or, if it isn't listed there, open https://get-stg.seaglassai.com/claude, which opens the add-connector dialog with Seaglass filled in. Skills load on the web, in the Desktop Chat tab, and in Cowork; command hooks run only where the host runs them (Cowork today), so the chat surfaces use `/recall` and `/checkpoint` instead.
+Open **Customize**, then **Plugins**, click **+** under Personal plugins, choose **Add marketplace** and enter the marketplace's GitHub repository (`drummel/seaglass-alpha`), then install `seaglass`. Adding the plugin does not add its connector to your Claude account: on the plugin's page, click **Connect** (in the header, or on the Seaglass row under **Connectors**) and approve in the browser. If you don't see it, connect Seaglass under **Customize**, then **Connectors**, or, if it isn't listed there, open https://get-stg.seaglassai.com/claude, which opens the add-connector dialog with Seaglass filled in. Skills load on the web and in the Desktop Chat tab; neither runs command hooks, so they use `/recall` and `/checkpoint` instead.
 
 ### Remote connector (no plugin)
 
-Add your Seaglass server as a custom connector: **Customize**, **Connectors**, **Add custom connector**, paste `<server>/mcp`, and approve in the browser. https://get-stg.seaglassai.com/claude opens this dialog with Seaglass filled in. A connector added once reaches claude.ai, Desktop, Cowork, and mobile. No CLI, no local process. (The old one-click `.mcpb` bundle has been removed; the connector replaces it.)
+Add your Seaglass server as a custom connector: **Customize**, **Connectors**, **Add custom connector**, paste `<server>/mcp`, and approve in the browser. https://get-stg.seaglassai.com/claude opens this dialog with Seaglass filled in. A connector added once reaches claude.ai, Desktop and mobile. No CLI, no local process. (The old one-click `.mcpb` bundle has been removed; the connector replaces it.)
 
 ### Manual JSON config (stdio fallback)
 

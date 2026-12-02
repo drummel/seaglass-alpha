@@ -5,7 +5,7 @@
     "url": "https://github.com/drummel/seaglass-alpha"
   },
   "metadata": {
-    "description": "Seaglass personal memory layer — keeps your AI tools in sync across Claude Code, Claude Desktop, Cowork, and OpenClaw.",
+    "description": "Seaglass personal memory layer — keeps your AI tools in sync across Claude Code, Claude Desktop, Cursor, and OpenClaw.",
     "version": "0.9.1"
   },
   "plugins": [
