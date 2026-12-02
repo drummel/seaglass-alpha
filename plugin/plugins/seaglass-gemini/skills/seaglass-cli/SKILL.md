@@ -104,7 +104,9 @@ Starts the session: the user's profile (the same markdown as
 `seaglass://profile`), their preferences and custom instructions, and any setup
 step, as the `start_session` tool returns them. When the `SessionStart` hook
 named the CLI as this session's transport, it already ran this, so re-run it
-only for a fresh fetch. `seaglass me` prints the profile alone. Neither is a gate
+only for a fresh fetch. When the user asks that nothing from this chat be saved,
+run it with `--off-the-record`: every later store in the chat is then refused,
+until they ask you to save again and you run it with `--on-the-record`. `seaglass me` prints the profile alone. Neither is a gate
 in front of a read: if the user's first message asks about a person, project or
 topic, go straight to `seaglass search`.
 

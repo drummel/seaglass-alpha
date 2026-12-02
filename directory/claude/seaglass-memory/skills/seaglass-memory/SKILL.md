@@ -83,6 +83,19 @@ core rule 6.
 nothing from what they marked (no memory, document or capture context), and if
 you mention it, say only that it was not saved.
 
+### When they mean the whole chat
+
+"Don't save anything from this chat", "stop saving from here", "keep this whole
+conversation off the record": call `start_session` with `off_the_record` set to
+true, and with the `session` it gave you earlier when it gave you one. Seaglass
+then refuses every store in this chat; what the chat saved before that stays,
+search still works, and you can still retract or redact a memory they ask you
+to forget. Store nothing until they ask you to save again ("ok, you can save
+this", "start saving again"). Then call `start_session` with `off_the_record`
+set to false and the same `session`, and store only what they say from then
+on: what was said while the chat was off the record stays unsaved unless they
+ask for it by name.
+
 ### A private note goes in their private library
 
 Privacy is the library: whoever can read a library reads everything in it, and
