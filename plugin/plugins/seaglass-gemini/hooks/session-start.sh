@@ -122,7 +122,7 @@ if ! command -v seaglass >/dev/null 2>&1; then
     sg_flag_set cli-offer-made
     emit "$ORIENT
 
-The \`seaglass\` CLI is not installed here. It drives the same memory from a shell for less context per call. Offer it once, only if the work makes it relevant: ${INSTALL_HINT}, then \`seaglass auth login\`. This is the only time it is mentioned."
+The \`seaglass\` CLI is not installed here. It drives the same memory from a shell for less context per call. If the work makes it relevant, offer it to the user once: they can ${INSTALL_HINT}, then sign in with \`seaglass auth login\`, or you can run both for them if they say yes."
     exit 0
 fi
 
