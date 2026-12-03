@@ -6,8 +6,8 @@ description: Read and write the user's persistent memory. Use when the user refe
 # Seaglass memory skill
 
 The core rules first,
-then how memory is corrected and how private content is handled, then what to
-do when the connection is missing.
+then how memory is corrected and how private content is handled,
+then what to do when the connection is missing.
 What a single tool or argument needs is written on that tool, in its
 description; read it there.
 
