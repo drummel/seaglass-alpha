@@ -53,12 +53,20 @@ overrides the saved token, and `auth login` / `auth redeem` say so.
 Run `seaglass --help`, or `seaglass <cmd> --help`, for the full surface
 (each command's help marks its required flags and lists every flag's allowed
 values and default):
-`auth`, `search`, `memory`, `document`, `annotate`, `page`, `profile`,
-`session`, `reconsolidate`, `install`, `bridge`, `whoami`, `tools`, `update`,
-`me`, and `send-product-feedback`. `seaglass session start` is the first call
+`auth`, `search`, `memory`, `document`, `annotate`, `page`, `library`,
+`profile`, `session`, `reconsolidate`, `install`, `bridge`, `whoami`, `tools`,
+`update`, `me`, and `send-product-feedback`. `seaglass session start` is the first call
 of a session: it calls the server's `start_session` tool and prints the profile
 and any setup step (the plugin's `SessionStart` hook runs it when the CLI is
 signed in).
+
+`seaglass library suggest` and `seaglass library suggest-changes` wrap the
+`suggest_library` and `suggest_collection_changes` tools: each saves a suggestion
+and prints the link where the user reviews, edits and saves it, and creates or
+changes nothing itself. Their lists are JSON (`--collections-json`,
+`--changes-json`), because each entry is an object. A server that does not list
+those tools yet (they are behind a rollout flag) refuses the command with exit 1
+and says nothing was saved.
 
 ## Exit codes
 
