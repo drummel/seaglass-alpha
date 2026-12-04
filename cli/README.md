@@ -64,8 +64,8 @@ signed in).
 `suggest_library` and `suggest_collection_changes` tools: each saves a suggestion
 and prints the link where the user reviews, edits and saves it, and creates or
 changes nothing itself. Their lists are JSON (`--collections-json`,
-`--changes-json`), because each entry is an object. A server that does not list
-those tools yet (they are behind a rollout flag) refuses the command with exit 1
+`--changes-json`), because each entry is an object. A server whose rollout flag
+for them is off does not list those tools, and refuses the command with exit 1
 and says nothing was saved.
 
 ## Exit codes

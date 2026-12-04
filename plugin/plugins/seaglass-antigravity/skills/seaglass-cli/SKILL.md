@@ -23,6 +23,7 @@ Contents: [the operation is the command](#on-this-path-the-operation-is-the-comm
 [annotate](#annotate-seaglass-annotate),
 [correct](#correct-seaglass-memory-update-and-seaglass-reconsolidate),
 [pages](#pages-seaglass-page-), [feedback](#feedback-about-seaglass-itself),
+[suggest a library or collections](#suggest-a-library-or-collections-seaglass-library-),
 [the JSON](#reading-the-json), [exit codes](#exit-codes),
 [never pass](#what-you-must-never-pass), [never author output](#you-never-author-command-output).
 
@@ -257,6 +258,26 @@ The other `--action` values are `supersede` (with `--successor`) and
 ```bash
 # Who changed a page, and when
 seaglass page history "Ada Example" --json
+```
+
+## Suggest a library or collections: `seaglass library ...`
+
+Once the user has agreed to a new library, or to a change to a library's
+collections, one command saves the suggestion and prints the link where they
+review, edit and save it. Give the user that link. Nothing is created or
+changed until they save it there.
+
+```bash
+# A new library the user agreed to
+seaglass library suggest --name "House renovation" \
+  --description "The kitchen and bathroom remodel: who does the work, what it costs and what was decided." \
+  --collections-json '[{"name": "Contractors", "description": "One page per company working on the house."}, {"name": "Quotes", "description": "One page per quote received."}, {"name": "Decisions", "description": "One page per choice made, with why."}]' \
+  --reason "Contractors and quotes keep coming up with nowhere to file them." --json
+
+# Changes to a library's collections: add one, rename one, remove one
+seaglass library suggest-changes --library house-renovation \
+  --changes-json '[{"action": "add", "name": "Permits", "description": "One page per permit or inspection."}, {"action": "change", "collection": "contractors", "name": "Trades"}, {"action": "remove", "collection": "ideas"}]' \
+  --reason "Permits have nowhere to go, and Ideas has not been added to in months." --json
 ```
 
 ## Feedback about Seaglass itself
