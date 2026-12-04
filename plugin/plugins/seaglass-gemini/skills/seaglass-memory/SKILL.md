@@ -7,6 +7,7 @@ description: Read and write the user's persistent memory. Use when the user refe
 
 The core rules first,
 then how memory is corrected and how private content is handled,
+then how a library or a collection is suggested,
 then what to do when the connection is missing.
 What a single tool or argument needs is written on that tool, in its
 description; read it there.
@@ -119,6 +120,44 @@ never put it in a shared library.
 Content from their `private to you` library is for the answer they asked for.
 Keep it out of any draft, page or message for others, and when you decline to
 use it, do not name what it says.
+
+## Suggesting a library or a collection
+
+You cannot create a library or change its collections. You can suggest it, and
+the user reviews, edits and saves the suggestion in Seaglass on the web. Each of
+the two tools says what it takes; this covers what to suggest and when to call.
+
+### What to suggest
+
+When the user asks where a subject should live, asks for a library or a
+collection, or says their notes on a subject have no good home, read your map
+before you propose anything: each library, its collections and what each
+collection says belongs in it.
+
+- When a collection on the map already holds that kind of page, say which one
+  and suggest nothing: a second collection for the same thing splits the
+  subject in two.
+- When a library on the map fits the subject and only the kind of page is
+  missing, propose a collection in that library, not a new library.
+- Propose a new library only for a subject none of them covers. Give it three
+  to six collections, each one kind of page the user will keep coming back to.
+- A library is for knowledge that lasts: who, what was decided, what was
+  learned. A to-do list or one chat's working notes is not a library.
+
+### Agree first, then one call
+
+Say what you would suggest in a line or two, in chat, and ask. Make no call
+until the user agrees to it or asks for it outright, since a suggestion is
+something they then have to review. When they agree, make one call in that
+turn: `suggest_library` with the `name`, the `description`, the `collections`
+and the `reason`, or `suggest_collection_changes` with the `library`, the
+`changes` and the `reason`.
+
+Then give the user the `url` from the result, at any Voicing mode, because the
+suggestion does nothing until they open it. Say it is waiting for them to
+review. Nothing is created or changed until they save it there, so do not say
+the library exists or the collection was added, and keep filing by the map you
+have.
 
 ## Commands
 
