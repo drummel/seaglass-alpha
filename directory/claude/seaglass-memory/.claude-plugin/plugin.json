@@ -1,8 +1,8 @@
 {
   "name": "seaglass-memory-stg",
   "version": "0.9.1",
-  "displayName": "Seaglass Memory",
-  "description": "Recall what you and your team decided before, and save what you state, from the Seaglass memory you sign in to.",
+  "displayName": "Seaglass Memory (STG)",
+  "description": "Staging build (STG). Recall what you and your team decided before, and save what you state, from the Seaglass memory you sign in to.",
   "author": {
     "name": "Seaglass",
     "url": "https://stg.seaglassai.com"

@@ -5,14 +5,14 @@
     "url": "https://github.com/drummel/seaglass-alpha"
   },
   "metadata": {
-    "description": "Seaglass personal memory layer — keeps your AI tools in sync across Claude Code, Claude Desktop, Cursor, and OpenClaw.",
+    "description": "Staging build (STG). Seaglass personal memory layer — keeps your AI tools in sync across Claude Code, Claude Desktop, Cursor, and OpenClaw.",
     "version": "0.9.1"
   },
   "plugins": [
     {
       "name": "seaglass",
       "source": "./plugin/plugins/seaglass",
-      "description": "The Seaglass memory layer in one install: the remote memory connector (browser sign-in, no CLI required), the capture skill, session lifecycle hooks, a connection-status command, and the token-cheap `seaglass` CLI path for shell-capable clients."
+      "description": "Staging build (STG). The Seaglass memory layer in one install: the remote memory connector (browser sign-in, no CLI required), the capture skill, session lifecycle hooks, a connection-status command, and the token-cheap `seaglass` CLI path for shell-capable clients."
     }
   ]
 }

@@ -1,8 +1,8 @@
 {
   "name": "seaglass",
-  "displayName": "Seaglass",
+  "displayName": "Seaglass (STG)",
   "version": "0.9.1",
-  "description": "Persistent memory across your AI tools: connects Cursor to the Seaglass memory layer and teaches it what to capture.",
+  "description": "Staging build (STG). Persistent memory across your AI tools: connects Cursor to the Seaglass memory layer and teaches it what to capture.",
   "author": { "name": "Seaglass" },
   "homepage": "https://github.com/drummel/seaglass-alpha",
   "repository": "https://github.com/drummel/seaglass-alpha",
