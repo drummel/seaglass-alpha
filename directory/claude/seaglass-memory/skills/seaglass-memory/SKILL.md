@@ -182,8 +182,8 @@ Give the one line for the client you are running in:
   with Seaglass filled in, and they add it, approve in the browser, and start
   a new chat. If the link does not open the dialog, they add a custom
   connector on the Connectors page with `https://api-stg.seaglassai.com/mcp`.
-  Give the link in these three apps only; in any other client it is the wrong
-  fix.
+  Give the link in Claude Desktop and claude.ai only; in any other client it
+  is the wrong fix.
 
 Handling notes:
 
