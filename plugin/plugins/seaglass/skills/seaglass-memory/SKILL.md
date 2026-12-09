@@ -194,8 +194,9 @@ Give the one line for the client you are running in:
   listed, give them the link https://get-stg.seaglassai.com/claude as
   a link they can click, not as code: it opens Claude's add-connector dialog
   with Seaglass filled in, and they add it, approve in the browser, and start
-  a new chat. If the link does not open the dialog, they add a custom
-  connector on the Connectors page with `https://api-stg.seaglassai.com/mcp`.
+  a new chat. Give the URL below only once they say the link did not open
+  the dialog: then they add a custom connector on the Connectors page with
+  `https://api-stg.seaglassai.com/mcp`.
   Give the link in Claude Desktop and claude.ai only; in any other client it
   is the wrong fix.
 - **Codex:** run `codex mcp login seaglass-stg` (or click
