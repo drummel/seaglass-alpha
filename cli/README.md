@@ -54,7 +54,7 @@ Run `seaglass --help`, or `seaglass <cmd> --help`, for the full surface
 (each command's help marks its required flags and lists every flag's allowed
 values and default):
 `auth`, `search`, `memory`, `document`, `annotate`, `page`, `library`,
-`profile`, `session`, `reconsolidate`, `install`, `bridge`, `whoami`, `tools`,
+`style-note`, `profile`, `session`, `reconsolidate`, `install`, `bridge`, `whoami`, `tools`,
 `update`, `me`, and `send-product-feedback`. `seaglass session start` is the first call
 of a session: it calls the server's `start_session` tool and prints the profile
 and any setup step (the plugin's `SessionStart` hook runs it when the CLI is
@@ -67,6 +67,19 @@ changes nothing itself. Their lists are JSON (`--collections-json`,
 `--changes-json`), because each entry is an object. A server whose rollout flag
 for them is off does not list those tools, and refuses the command with exit 1
 and says nothing was saved.
+
+`seaglass style-note store` and `seaglass style-note update` wrap the
+`store_style_note` and `update_style_note` tools: a style note says how pages
+are written, at one page (`--scope page --page`), a collection
+(`--scope collection --collection`) or a whole library (`--scope library`),
+and is in force once saved. Where notes are already in force there, a
+`store` without `--supersedes` or `--beside` saves nothing, lists them with
+their ids and exits 2: save nothing if one already says it, or resend with
+`--supersedes <id>` to replace one, or `--beside` (an empty `supersedes`) to
+add the note beside them. `seaglass search <page> --with
+style_notes` lists the notes in force on a page you may edit, with the id
+`update` takes; `update --action retract` drops one with nothing in its place,
+as `seaglass memory update --action retract` drops a memory.
 
 ## Exit codes
 
