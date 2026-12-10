@@ -22,7 +22,8 @@ Contents: [the operation is the command](#on-this-path-the-operation-is-the-comm
 [write a document](#write-a-document-seaglass-document-store),
 [annotate](#annotate-seaglass-annotate),
 [correct](#correct-seaglass-memory-update-and-seaglass-reconsolidate),
-[pages](#pages-seaglass-page-), [feedback](#feedback-about-seaglass-itself),
+[pages](#pages-seaglass-page-), [style notes](#style-notes-seaglass-style-note-),
+[feedback](#feedback-about-seaglass-itself),
 [suggest a library or collections](#suggest-a-library-or-collections-seaglass-library-),
 [the JSON](#reading-the-json), [exit codes](#exit-codes),
 [never pass](#what-you-must-never-pass), [never author output](#you-never-author-command-output).
@@ -31,10 +32,11 @@ Contents: [the operation is the command](#on-this-path-the-operation-is-the-comm
 
 You are on this skill because the shell is the surface. The read and write
 operations have MCP tool names (`search`, `store_memory`, `store_document`,
-`update_memory`, `reconsolidate_memory`), and on this path those names are not
-what you run. The same decisions reach the same backend as `seaglass` command
-lines, so express every one of them that way: run the command, or show the user
-the exact command line you would run.
+`update_memory`, `reconsolidate_memory`, `store_style_note`,
+`update_style_note`), and on this path those names are not what you run. The
+same decisions reach the same backend as `seaglass` command lines, so express
+every one of them that way: run the command, or show the user the exact
+command line you would run.
 
 **Never narrate a call you cannot make.** Writing the operation's name in prose
 -- `**search** (seaglass)`, `seaglass:search`, a `<tool_call>` block -- reads
@@ -50,6 +52,7 @@ it, say so and give the user the line to run.
 | Write a document | `seaglass document store ... --json`, with `--library` the same way |
 | Correct a fact with the right one | `seaglass search "X" --json`, then `seaglass memory store ... --supersedes memory_... --json` |
 | Retract a fact nothing replaces | `seaglass memory update memory_... --action retract --note "..." --json` |
+| Save a style note | `seaglass style-note store --scope page --page "X" --content "..." --json`; if it lists notes in force, save nothing when one already says it, else resend with `--supersedes snote_...` or `--beside` |
 
 The skill decides *whether* an operation is called for and *what* goes in it;
 this table only says what it looks like once it is. The rest of this skill
@@ -259,6 +262,32 @@ The other `--action` values are `supersede` (with `--successor`) and
 # Who changed a page, and when
 seaglass page history "Ada Example" --json
 ```
+
+## Style notes: `seaglass style-note ...`
+
+A style note says how pages are written; when one is called for, and what to
+do with the notes in force, is the seaglass-memory skill's. A first
+`style-note store` without `--supersedes` or `--beside`, where notes are
+already in force there, saves nothing, lists them with their ids and exits
+2; the refusal's `supersedes []` is `--beside`.
+
+```bash
+# One page, every page in a collection, or the whole library
+seaglass style-note store --scope page --page "projects/project-example" --content "Put decisions in a table." --json
+seaglass style-note store --library "<library>" --scope collection --collection projects --content "Lead with the status." --json
+
+# Resend after the list: replace a note in it, or add beside them
+seaglass style-note store --scope page --page "projects/project-example" --content "Put decisions in a table, newest first." --supersedes snote_01HX... --json
+seaglass style-note store --scope page --page "projects/project-example" --content "Keep each section under ten lines." --beside --json
+
+# A note's id on a page it applies to, then drop it with nothing in its place
+seaglass search "projects/project-example" --with style_notes --json
+seaglass style-note update snote_01HX... --action retract --reason "the user changed their mind" --json
+```
+
+A page note needs write on the page, and `--include-subpages` also reaches the
+pages under it; a collection or library note needs manage on the library. The
+`--with style_notes` field is left out of a page you may not edit.
 
 ## Suggest a library or collections: `seaglass library ...`
 
