@@ -4,19 +4,19 @@
 #
 # Works under Claude Code (CLAUDE_PLUGIN_ROOT / CLAUDE_ENV_FILE), ChatGPT/Codex
 # (PLUGIN_ROOT / PLUGIN_DATA, with CLAUDE_* aliases set for compatibility), and
-# Cursor, Gemini CLI and Antigravity, which name themselves with a `cursor`,
-# `gemini` or `agy` argument in their hooks files because they document no
-# variable a script could tell them apart by.
+# Cursor, Gemini CLI, Antigravity and Grok Build, which name themselves with a
+# `cursor`, `gemini`, `agy` or `grok` argument in their hooks files because they
+# document no variable a script could tell them apart by.
 
 # The host a script was started by, from its first argument ("cursor",
-# "gemini", "agy"), set by each hook before it sources this file.
+# "gemini", "agy", "grok"), set by each hook before it sources this file.
 SG_HOOK_HOST="${SG_HOOK_HOST:-}"
 
 # The plugin's writable data dir, kept across sessions (PLUGIN_DATA on Codex,
-# CLAUDE_PLUGIN_DATA as its alias); fall back to a stable config path so the
-# hooks work even if neither is set.
+# CLAUDE_PLUGIN_DATA as its alias, GROK_PLUGIN_DATA on Grok Build); fall back to
+# a stable config path so the hooks work even if none is set.
 sg_data_dir() {
-    printf '%s' "${PLUGIN_DATA:-${CLAUDE_PLUGIN_DATA:-$HOME/.config/seaglass/plugin-state}}"
+    printf '%s' "${PLUGIN_DATA:-${CLAUDE_PLUGIN_DATA:-${GROK_PLUGIN_DATA:-$HOME/.config/seaglass/plugin-state}}}"
 }
 
 # Per-session state directory.
@@ -81,6 +81,12 @@ sg_is_agy_host() {
     [[ "$SG_HOOK_HOST" == "agy" ]]
 }
 
+# True on the Grok Build host, whose plugin manifest points at
+# hooks/grok-hooks.json, which passes `grok` as the first argument.
+sg_is_grok_host() {
+    [[ "$SG_HOOK_HOST" == "grok" ]]
+}
+
 # The transcript format this host's `seaglass session` uploads name: Gemini CLI
 # writes its own JSONL; empty elsewhere, where the CLI's default (Claude Code's
 # shape) holds and an older CLI without --format keeps working.
@@ -99,13 +105,18 @@ sg_is_claude_host() {
 
 # The chat's id from a hook's stdin JSON: `session_id`, or on Cursor the
 # `conversation_id` it also sends, or on Antigravity its camelCase
-# `conversationId`, whichever is present first.
+# `conversationId`, or on Grok Build its camelCase `sessionId`, whichever is
+# present first; on Grok Build only, then the GROK_SESSION_ID it also sets.
 # Usage: sg_session_id "$INPUT_JSON"
 sg_session_id() {
     local id
     id="$(sg_json_field "$1" session_id)"
     [[ -n "$id" ]] || id="$(sg_json_field "$1" conversation_id)"
     [[ -n "$id" ]] || id="$(sg_json_field "$1" conversationId)"
+    [[ -n "$id" ]] || id="$(sg_json_field "$1" sessionId)"
+    if [[ -z "$id" ]] && sg_is_grok_host; then
+        id="${GROK_SESSION_ID:-}"
+    fi
     printf '%s' "$id"
 }
 

@@ -1,0 +1,12 @@
+{
+  "name": "seaglass",
+  "version": "0.9.1",
+  "description": "Staging build (STG). Persistent memory across your AI tools: connects Grok Build to the Seaglass memory layer and teaches it what to capture.",
+  "author": { "name": "Seaglass" },
+  "homepage": "https://github.com/drummel/seaglass-alpha",
+  "repository": "https://github.com/drummel/seaglass-alpha",
+  "keywords": ["memory", "context", "mcp", "wiki"],
+  "skills": "./skills/",
+  "hooks": "./hooks/grok-hooks.json",
+  "mcpServers": "./.mcp.json"
+}

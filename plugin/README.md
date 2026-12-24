@@ -168,6 +168,21 @@ The plugin registers its own `seaglass` server. If you already added Seaglass wi
 
 Cursor runs `sessionStart` and `sessionEnd` through `bash`, so the hooks need a `bash` on `PATH` (Windows without one skips them; the rule and the connector still work). Transcript capture is not wired up for Cursor yet.
 
+## Install in Grok Build
+
+> Not yet checked in a live `grok`.
+
+The same plugin installs in Grok Build (2.0.9 or later). Grok reads `.grok-plugin/plugin.json`, which points at the same `skills/`, the same connector (`.mcp.json`), and a hooks file of its own (`hooks/grok-hooks.json`) that runs the same session scripts.
+
+```bash
+grok plugin marketplace add https://github.com/drummel/seaglass-alpha
+grok plugin install seaglass
+```
+
+Then sign in: in `grok`, open `/mcps`, select `seaglass-stg` and authenticate, or run `grok mcp login seaglass-stg`, and approve Seaglass in the browser. Start a new chat so the agent sees the tools.
+
+Grok runs the session hooks through `bash`, so they need a `bash` on `PATH`. Transcript capture is not wired up for Grok Build.
+
 ## Verifying the connection
 
 Once installed, ask Claude:
