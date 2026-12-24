@@ -1,17 +1,18 @@
 #!/bin/bash
 # SessionEnd hook for the seaglass plugin. Claude Code, Codex (which reads the
-# same hooks.json), and Cursor and Gemini CLI (whose hooks files pass `cursor`
-# or `gemini` as the first argument). Gemini does not wait for SessionEnd, so
-# there this is best effort and AfterAgent's flush carries the transcript.
+# same hooks.json), and Cursor, Gemini CLI and Grok Build (whose hooks files
+# pass `cursor`, `gemini` or `grok` as the first argument). Gemini does not
+# wait for SessionEnd, so there this is best effort and AfterAgent's flush
+# carries the transcript. Antigravity has no session-end event.
 #
 # Codex's Stop is turn-scope (it fires after every assistant response), so it
 # is never mapped to `session end`; Codex's own SessionEnd event runs this hook.
 #
 # On every host this hook flushes + finalizes the transcript when capture is
-# on (never on Cursor, where session-start leaves it off), closes the
-# agent_sessions row, then clears per-session state. Best-effort: empty id,
-# missing CLI, or any CLI error is silent; the session then stays open, since
-# nothing on the server closes a session for being idle.
+# on (never on Cursor or Grok Build, where session-start leaves it off),
+# closes the agent_sessions row, then clears per-session state. Best-effort:
+# empty id, missing CLI, or any CLI error is silent; the session then stays
+# open, since nothing on the server closes a session for being idle.
 set -uo pipefail
 SG_HOOK_HOST="${1:-}"
 . "${BASH_SOURCE[0]%/*}/lib/runtime.sh"
@@ -39,6 +40,6 @@ if [[ "${CAPTURE:-off}" == "on" ]]; then
     sg_with_timeout 15 seaglass session finalize-transcript "${FLUSH_ARGS[@]}" >/dev/null 2>&1 || true
 fi
 
-seaglass session end --client-session-id "$SESSION_ID" >/dev/null 2>&1 || true
+sg_with_timeout 15 seaglass session end --client-session-id "$SESSION_ID" >/dev/null 2>&1 || true
 sg_state_clear "$SESSION_ID"
 exit 0
