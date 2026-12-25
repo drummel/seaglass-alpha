@@ -24,7 +24,7 @@ Contents: [the operation is the command](#on-this-path-the-operation-is-the-comm
 [correct](#correct-seaglass-memory-update-and-seaglass-reconsolidate),
 [pages](#pages-seaglass-page-), [style notes](#style-notes-seaglass-style-note-),
 [feedback](#feedback-about-seaglass-itself),
-[suggest a library or collections](#suggest-a-library-or-collections-seaglass-library-),
+[suggest a library, collections or sharing](#suggest-a-library-collections-or-sharing-seaglass-library-),
 [the JSON](#reading-the-json), [exit codes](#exit-codes),
 [never pass](#what-you-must-never-pass), [never author output](#you-never-author-command-output).
 
@@ -289,12 +289,14 @@ A page note needs write on the page, and `--include-subpages` also reaches the
 pages under it; a collection or library note needs manage on the library. The
 `--with style_notes` field is left out of a page you may not edit.
 
-## Suggest a library or collections: `seaglass library ...`
+## Suggest a library, collections or sharing: `seaglass library ...`
 
 Once the user has agreed to a new library, or to a change to a library's
 collections, one command saves the suggestion and prints the link where they
 review, edit and save it. Give the user that link. Nothing is created or
-changed until they save it there.
+changed until they save it there. Sharing works the same way: once they have
+agreed to share something, `suggest-sharing` prints the link where they confirm
+it, and nothing is shared before that.
 
 ```bash
 # A new library the user agreed to
@@ -307,6 +309,13 @@ seaglass library suggest --name "House renovation" \
 seaglass library suggest-changes --library house-renovation \
   --changes-json '[{"action": "add", "name": "Permits", "description": "One page per permit or inspection."}, {"action": "change", "collection": "contractors", "name": "Trades"}, {"action": "remove", "collection": "ideas"}]' \
   --reason "Permits have nowhere to go, and Ideas has not been added to in months." --json
+
+# Sharing: exactly one of --page, --collection or --whole-library
+seaglass library suggest-sharing --audience public --page "projects/project-example" \
+  --reason "You asked to put the project page on the web." --json
+seaglass library suggest-sharing --audience people --page "projects/project-example" \
+  --emails ada@example.com --emails bo@example.com \
+  --reason "You asked to send the project page to Ada and Bo." --json
 ```
 
 ## Feedback about Seaglass itself
