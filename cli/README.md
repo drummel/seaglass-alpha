@@ -68,6 +68,13 @@ changes nothing itself. Their lists are JSON (`--collections-json`,
 for them is off does not list those tools, and refuses the command with exit 1
 and says nothing was saved.
 
+`seaglass library suggest-sharing` wraps `suggest_sharing`, behind the same
+flag: it saves a suggestion to share exactly one of a page (`--page`), a
+collection (`--collection`) or the whole library (`--whole-library`), and prints
+the link where the user confirms it. Nothing is shared and no one is emailed
+until they do. `--audience public` puts it on the web for anyone; `--audience
+people` takes a page and `--emails`, repeated once per address, up to 10.
+
 `seaglass style-note store` and `seaglass style-note update` wrap the
 `store_style_note` and `update_style_note` tools: a style note says how pages
 are written, at one page (`--scope page --page`), a collection

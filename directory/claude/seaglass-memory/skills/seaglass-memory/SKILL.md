@@ -8,7 +8,7 @@ description: Read and write the user's persistent memory. Use when the user refe
 The core rules first,
 then how memory is corrected and how private content is handled,
 then how a style note is saved and read,
-then how a library or a collection is suggested,
+then how a library or a collection is suggested, and how sharing is,
 then what to do when the connection is missing.
 What a single tool or argument needs is written on that tool, in its
 description; read it there.
@@ -204,6 +204,37 @@ suggestion does nothing until they open it. Say it is waiting for them to
 review. Nothing is created or changed until they save it there, so do not say
 the library exists or the collection was added, and keep filing by the map you
 have.
+
+## Suggesting that something is shared
+
+You cannot share a page or make one public. `suggest_sharing` saves a
+suggestion, and the user confirms it in Seaglass on the web.
+
+### When to offer it
+
+Offer it in one line when the user says they want to show a page to someone,
+publish it, or send it to a person they name. Saying a page turned out well is
+not a wish to share it. Offer once: when they pass it over, leave it there.
+
+Do not offer it for anything they put off the record, or for what is in the
+library the map shows `private to you`. They kept those to themselves, so
+sharing one is theirs to raise.
+
+### Agree first, then one call
+
+Make no call until the user has agreed to share that thing with that audience,
+or asks for it outright. Then make one call in that turn, for what they named
+and no more:
+
+- One page is `page`, and every page of one kind is `collection`. Send
+  `whole_library` only when the user said the whole library.
+- `public` puts it on the web for anyone. `people` sends one page to the
+  addresses the user gave. When they name someone without an address, ask for
+  it and make no call yet; never guess one.
+
+Then give the user the `url` from the result, at any Voicing mode, and say
+plainly that nothing is shared until they confirm it there. Do not say the page
+is public or that anyone was invited.
 
 ## Commands
 
