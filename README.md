@@ -1,43 +1,65 @@
-# Seaglass (alpha)
+# Seaglass
 
-Seaglass is a memory layer for people and teams of humans and AI agents. It captures and recalls context about people, projects, and topics across conversations, so the right memory flows back into whatever agent you are using.
+Seaglass is a memory layer for you, your team and the AI tools you work with. What you tell one AI tool about your people, projects and decisions is there in the next one, and it stays organized as a wiki you can read at https://stg.seaglassai.com.
 
-This repository is the installable surface: the plugins, the `seaglass` CLI, and the marketplace manifest. The server runs elsewhere.
+This repository holds what you install to connect an AI tool to Seaglass: the plugins, their marketplace manifests and the `seaglass` command-line installer. The Seaglass service itself is hosted; nothing here runs a server.
 
-## Connect in under a minute
+## What's here
 
-Add the Seaglass connector URL (`<server>/mcp`) as a custom connector in your client, then approve the connection in the browser. That is the whole setup. It works in claude.ai, Claude Desktop, Cowork, Cursor, and Claude Code, and a connector added once reaches the web, desktop, and mobile.
-
-For this alpha, the hosted server is `https://api-stg.seaglassai.com`, so the connector URL is:
-
-```
-https://api-stg.seaglassai.com/mcp
-```
-
-The Connections page in the Seaglass web app (`https://stg.seaglassai.com/connections`) has a one-click "Add to Claude" button and copyable recipes for every client, so you rarely need to type the URL by hand.
-
-Once connected, ask your agent "What do you know about me?" to confirm it can read from your library.
-
-## Optional power-up: the `seaglass` CLI
-
-The connector is all most people need. The `seaglass` CLI is an optional add-on for token-cheap, shell-capable clients like Claude Code: it drives the same backend over `bash` instead of injecting a JSON tool schema into every turn, which lowers per-turn cost. It is not required to use Seaglass.
-
-If you want it, install the prebuilt binary (no toolchain required):
-
-```bash
-# Downloads the right binary for your OS/arch from this repo's Releases and verifies the checksum:
-curl -fsSL https://raw.githubusercontent.com/drummel/seaglass-alpha/main/cli/install.sh | bash
-seaglass auth login   # opens the browser, caches a token
-```
-
-See [`cli/README.md`](cli/README.md) for the full command surface and [`plugin/README.md`](plugin/README.md) for the plugins (capture skill plus session lifecycle hooks) that build on top of it.
-
-## What is in this repo
-
-| Path | What |
+| Path | What it is |
 |---|---|
-| `cli/` | The `seaglass` command-line client. |
-| `plugin/` | The plugins for Claude and Codex: capture skill, session hooks, and CLI transport. |
-| `.claude-plugin/marketplace.json` | The plugin marketplace manifest. |
+| `plugin/plugins/seaglass/` | The Seaglass plugin for Claude Code, Codex and Cursor: the remote memory connector, the memory skills, a Cursor rule and session hooks. |
+| `plugin/plugins/seaglass-gemini/` | The Gemini CLI extension. |
+| `plugin/plugins/seaglass-antigravity/` | The Antigravity plugin. |
+| `plugin/plugins/seaglass-hermes/` | The Hermes agent plugin. |
+| `directory/claude/seaglass-memory/` | The build for the Claude plugin directory: the connector and skills, with no hooks. |
+| `.claude-plugin/marketplace.json` | Makes this repository a Claude Code (and Codex) plugin marketplace. |
+| `.cursor-plugin/marketplace.json` | Makes this repository a Cursor plugin marketplace. |
+| `cli/` | The installer for the optional `seaglass` command-line tool. Its binaries are attached to this repository's Releases. |
 
-This is an install-only mirror. The API, web app, and internal docs live in the main Seaglass repository.
+## What the Seaglass plugin does
+
+- **Connects your AI tool to your memory.** The plugin declares one remote MCP server, `https://api-stg.seaglassai.com/mcp`. The first time you use it, your tool opens a browser window where you sign in to Seaglass and approve the connection. There is no API key or token to copy.
+- **Teaches the tool when to read and save.** The `seaglass-memory` skill covers looking things up before answering, saving what you decide or ask it to remember, and leaving out what you say is off the record. The `recall` skill brings context on a topic into the chat, `checkpoint` saves what a chat produced and `status` checks the connection (in Claude Code they run as `/seaglass:recall` and so on), and `seaglass-cli` maps the same operations onto the command-line tool.
+- **Starts each chat with your context.** In Cursor, the always-on rule `rules/seaglass.mdc` has the agent call `start_session` at the start of a conversation about your work. In hosts that run session hooks, the hooks do the same and close the session when the chat ends.
+
+Seaglass sees what your AI tool sends in a call to a Seaglass tool. It does not read your files. The session hooks can also send a chat's transcript, but only while transcript capture is turned on for the service, and today it is off.
+
+## Install
+
+[`plugin/README.md`](plugin/README.md) has the steps for each tool: Claude Code, Claude Desktop and claude.ai, ChatGPT and Codex, and Cursor. In short, for Cursor:
+
+- **As a team marketplace** (Cursor Teams and Enterprise): in the Cursor dashboard, open Settings, then Plugins, and under Team Marketplaces choose **Import** and paste `https://github.com/drummel/seaglass-alpha`. Then turn on the `seaglass` plugin.
+- **On one machine**: clone this repository, copy its `plugin/plugins/seaglass` folder to `~/.cursor/plugins/local/seaglass` and run **Developer: Reload Window**.
+
+Then open Cursor Settings, Tools & MCP, click **Connect** next to `seaglass-stg` and approve Seaglass in your browser.
+
+The Gemini CLI extension and the Hermes plugin each have a README in their folder.
+
+## Configuration
+
+None is needed. The connector's address is set in the plugin (`.mcp.json`), and sign-in happens in your browser. You choose what Seaglass keeps, and who on your team can read it, in the web app at https://stg.seaglassai.com.
+
+The `seaglass` command-line tool is optional. The connector works without it. In hosts that run session hooks it adds automatic context at the start of each chat, and it gives shell-capable agents a lower-overhead way to reach the same memory. [`cli/README.md`](cli/README.md) covers installing it and signing in.
+
+## Network endpoints
+
+| Endpoint | Used by | For |
+|---|---|---|
+| `https://api-stg.seaglassai.com/mcp` | The connector | Every memory read and write the AI tool makes, over HTTPS |
+| `https://api-stg.seaglassai.com` | The `seaglass` tool, only if installed, and the session hooks through it | Signing the tool in, opening and closing a session, and the same reads and writes |
+| `https://stg.seaglassai.com` | Your browser | Signing in, approving a connection, and the web app |
+| `https://raw.githubusercontent.com/drummel/seaglass-alpha/main/cli/install.sh` | You, only if you install the `seaglass` tool | Fetching the installer script |
+| `https://api.github.com` and `https://github.com/drummel/seaglass-alpha` | The `seaglass` installer, only if you run it | Finding the latest release, then downloading its binary and checksums (GitHub redirects a release download to its own file storage) |
+
+The plugin makes no other network calls.
+
+## Support, privacy and terms
+
+- Support: https://stg.seaglassai.com/support
+- Privacy policy: https://stg.seaglassai.com/privacy
+- Terms of service: https://stg.seaglassai.com/terms
+
+## License
+
+The files in this repository, the installer script included, are licensed under Apache-2.0: see [LICENSE](LICENSE). The license does not cover the Seaglass name and logos as trademarks, or the command-line tool's binaries attached to this repository's releases, which are part of the Seaglass service under its [Terms of Service](https://stg.seaglassai.com/terms).
