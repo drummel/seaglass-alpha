@@ -64,12 +64,11 @@ signed in).
 `suggest_library` and `suggest_collection_changes` tools: each saves a suggestion
 and prints the link where the user reviews, edits and saves it, and creates or
 changes nothing itself. Their lists are JSON (`--collections-json`,
-`--changes-json`), because each entry is an object. A server whose rollout flag
-for them is off does not list those tools, and refuses the command with exit 1
-and says nothing was saved.
+`--changes-json`), because each entry is an object. Against a server that does
+not list those tools, the command exits 1 and says nothing was saved.
 
-`seaglass library suggest-sharing` wraps `suggest_sharing`, behind the same
-flag: it saves a suggestion to share exactly one of a page (`--page`), a
+`seaglass library suggest-sharing` wraps `suggest_sharing` the same way:
+it saves a suggestion to share exactly one of a page (`--page`), a
 collection (`--collection`) or the whole library (`--whole-library`), and prints
 the link where the user confirms it. Nothing is shared and no one is emailed
 until they do. `--audience public` puts it on the web for anyone; `--audience
