@@ -243,11 +243,15 @@ seaglass memory store --library "<library>" --page "Ada Example" --content "Ada 
 seaglass memory update memory_01HX... --action retract --note "wrong manager, user-confirmed" --json
 
 # Diagnose memory confusion (analysis mode, no resolution)
-seaglass reconsolidate "the Ada Example page mixes two different people" --json
+seaglass reconsolidate "Ada Example" --json
 # After the user confirms, apply one suggested resolution with the same query
-seaglass reconsolidate "the Ada Example page mixes two different people" --kind split \
+seaglass reconsolidate "Ada Example" --kind split \
   --details-json '{"from_page_id": "page_01HX...", "new_pages": [{"title": "Ada Example (Example Corp)", "memory_ids": ["memory_01HX..."], "document_ids": []}]}' \
   --json
+# One subject on several pages with one title: the same call offers their merge
+seaglass reconsolidate "Project Example" --json
+seaglass reconsolidate "Project Example" --kind merge \
+  --details-json '{"from_page_ids": ["page_01HX...", "page_01HY..."], "keep_page_id": "page_01HX..."}' --json
 ```
 
 `--resolution-json` takes one `suggested_resolutions` entry unchanged, in
