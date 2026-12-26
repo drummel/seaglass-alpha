@@ -54,11 +54,24 @@ make for you.
 ### Two subjects on one page
 
 When the user says one page mixes two people or things, call
-`reconsolidate_memory` in that turn with their description and no `resolution`,
-before explaining anything. Ask the question it returns, and call it again with
-the `resolution` only after they confirm. Do not split by hand with new pages,
-memories, or retractions: those leave the mixed page and its evidence as they
-were, and only the tool's apply moves the evidence.
+`reconsolidate_memory` in that turn with the page's title as `query` and no
+`resolution`, before explaining anything. Ask the question it returns, and call it
+again with the `resolution` only after they confirm. Do not split by hand with new
+pages, memories, or retractions: those leave the mixed page and its evidence as
+they were, and only the tool's apply moves the evidence.
+
+### One subject on several pages
+
+When the user says one person or thing has more than one page, call
+`reconsolidate_memory` in that turn with the title as `query` and no
+`resolution`. When the pages share that title it offers to merge them: ask the
+question it returns, and pass the merge back only after they confirm. When their
+titles differ, or it asks which page you mean instead, find each page with
+`search` and ask the user which to keep. Say that everyone who can read that page
+will read what the others hold. Once they agree, call it with the kept page's
+title as `query` and a merge of all the page IDs, the kept one included. Never
+settle it by storing the facts again on one page or retracting them from the
+other: the second page stays.
 
 ### Changing a page itself
 
