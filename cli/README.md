@@ -87,6 +87,21 @@ style_notes` lists the notes in force on a page you may edit, with the id
 `update` takes; `update --action retract` drops one with nothing in its place,
 as `seaglass memory update --action retract` drops a memory.
 
+`seaglass image attach` puts an image file on a memory or a document:
+
+```bash
+seaglass image attach memory_01HX... --library example-corp/plans --file ./floor-plan.png \
+  --description "Floor plan of the ground floor, kitchen marked in red"
+```
+
+The description is required and is all Seaglass reads of the image: search and
+page placement use it alone, so say what the image shows, any text in it
+included. The image is a still PNG, JPEG or WebP, and an outside service checks
+it before it is kept. `--library` is the library the memory or document is in;
+leave it out only when its account has a single library. The command attaches
+only to a memory or document you can read, and there a repeat adds no second
+copy, so a run whose outcome is unknown is safe to repeat.
+
 ## Exit codes
 
 | code | meaning | what to do |
