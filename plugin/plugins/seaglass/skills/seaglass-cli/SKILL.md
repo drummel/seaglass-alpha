@@ -226,7 +226,8 @@ seaglass image attach memory_01HX... --library "<library>" --file ./floor-plan.p
   --description "Floor plan of the ground floor, kitchen marked in red" --json
 ```
 
-Puts an image file on one memory or one document you can read and may write.
+Puts an image file on one memory or one document you can read and may write. A
+memory takes one image and a document several.
 Where the CLI is signed in it is the way to attach a local file, even in a chat
 that otherwise writes through the Seaglass tools. It takes only a file: an image at
 a public URL goes to `attach_image`. When to attach an image, how to word its

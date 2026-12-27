@@ -97,7 +97,8 @@ seaglass image attach memory_01HX... --library example-corp/plans --file ./floor
 The description is required and is all Seaglass reads of the image: search and
 page placement use it alone, so say what the image shows, any text in it
 included. The image is a still PNG, JPEG or WebP, and an outside service checks
-it before it is kept. `--library` is the library the memory or document is in;
+it before it is kept. A memory takes one image, so store a memory for each; a
+document takes several. `--library` is the library the memory or document is in;
 leave it out only when its account has a single library. The command attaches
 only to a memory or document you can read, and there a repeat adds no second
 copy, so a run whose outcome is unknown is safe to repeat.

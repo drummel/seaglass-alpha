@@ -254,7 +254,8 @@ is public or that anyone was invited.
 `attach_image` keeps a copy of an image on a memory or a document. Use it when
 the user gives you an image that belongs with something they are keeping. If the
 memory or document is not stored yet, store it first, then attach to the ID its
-result returns.
+result returns. A memory takes one image: for several, store a memory for each,
+saying what that image adds. A document takes several.
 
 For an image at a public URL, pass `url`. For a local image file you need a
 shell; with none, say the file was not attached and that you need a public URL.
