@@ -258,6 +258,41 @@ Then give the user the `url` from the result, at any Voicing mode, and say
 plainly that nothing is shared until they confirm it there. Do not say the page
 is public or that anyone was invited.
 
+## Attaching an image
+
+`attach_image` keeps a copy of an image on a memory or a document. Use it when
+the user gives you an image that belongs with something they are keeping. If the
+memory or document is not stored yet, store it first, then attach to the ID its
+result returns.
+
+For an image at a public URL, pass `url`. For a local image file you need a
+shell; with none, say the file was not attached and that you need a public URL.
+
+Send a file with the CLI first, as the `seaglass-cli` skill sets out:
+
+```bash
+seaglass image attach memory_01HX... --library "<library>" --file ./floor-plan.png \
+  --description "Floor plan of the ground floor, kitchen marked in red" --json
+```
+
+If the command is not found or not signed in, use the link below.
+
+For a link, call `attach_image` with the `target_id` and `description` and no
+`url`. Nothing is attached yet: the result has an `upload_command`. Put the
+file's path in it and run it in the shell. Its answer is the receipt, so report
+what that says.
+
+The `description` is required, because Seaglass never looks at the image: your
+words are all it reads of it, and what places it on a page. Say what the image shows and any text
+in it, specific enough that someone who cannot see it would know where it
+belongs. "Floor plan of the ground floor, kitchen marked in red" works; a file
+name or "screenshot" does not. Write it from what the user said or what you
+have seen yourself. When you have neither, ask what it shows and make no call
+yet; never guess from the URL.
+
+An outside service checks each image, so do not attach one the user put off the
+record.
+
 ## Commands
 
 `/checkpoint` captures what a long session produced in one pass.

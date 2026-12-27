@@ -20,6 +20,7 @@ Contents: [the operation is the command](#on-this-path-the-operation-is-the-comm
 [setup and auth](#setup-and-auth), [`seaglass session start`](#orientation-seaglass-session-start),
 [read](#read-seaglass-search), [write a memory](#write-a-memory-seaglass-memory-store),
 [write a document](#write-a-document-seaglass-document-store),
+[attach an image](#attach-an-image-seaglass-image-attach),
 [annotate](#annotate-seaglass-annotate),
 [correct](#correct-seaglass-memory-update-and-seaglass-reconsolidate),
 [pages](#pages-seaglass-page-), [style notes](#style-notes-seaglass-style-note-),
@@ -50,6 +51,7 @@ it, say so and give the user the line to run.
 | Read: recall, "what do we know about X" | `seaglass search "X" --json` |
 | Write a fact | `seaglass memory store --page ... --content "..." --json`, with `--library` when you can write to more than one library |
 | Write a document | `seaglass document store ... --json`, with `--library` the same way |
+| Attach an image from a file | `seaglass image attach memory_... --library "<library>" --file ./plan.png --description "..." --json` |
 | Correct a fact with the right one | `seaglass search "X" --json`, then `seaglass memory store ... --supersedes memory_... --json` |
 | Retract a fact nothing replaces | `seaglass memory update memory_... --action retract --note "..." --json` |
 | Save a style note | `seaglass style-note store --scope page --page "X" --content "..." --json`; if it lists notes in force, save nothing when one already says it, else resend with `--supersedes snote_...` or `--beside` |
@@ -216,6 +218,31 @@ pasted text. `--file` auto-captures the
 file's modification time as `--source-modified-at`; pass `--no-source-mtime`
 to skip it, or `--source-authored-at` / `--source-modified-at` explicitly for
 web pages and transcripts where the mtime means nothing.
+
+## Attach an image: `seaglass image attach`
+
+```bash
+seaglass image attach memory_01HX... --library "<library>" --file ./floor-plan.png \
+  --description "Floor plan of the ground floor, kitchen marked in red" --json
+```
+
+Puts an image file on one memory or one document you can read and may write.
+Where the CLI is signed in it is the way to attach a local file, even in a chat
+that otherwise writes through the Seaglass tools. It takes only a file: an image at
+a public URL goes to `attach_image`. When to attach an image, how to word its
+description and which images to leave out are in the seaglass-memory skill's
+"Attaching an image"; they hold here unchanged.
+
+- `--description` is required and is the `description` argument: search and page
+  placement use it alone, so make it good enough to place the image by.
+- `--library` is the library the memory or document is in, as the search hit or
+  the store's receipt named it. Leave it out only when its account has a single
+  library; otherwise the command exits 2 and lists that account's.
+
+When stderr says the image may or may not have been attached, rerun the same
+command once. A memory or document you can read keeps one copy of an image: a
+repeat adds nothing, leaves the first description as it is, and returns the image
+already there with `deduplicated` true. Report that one as already attached, not as new.
 
 ## Annotate: `seaglass annotate`
 
