@@ -170,12 +170,23 @@ touches it, send it again with `supersedes: []` to add it beside them.
 
 ### When the user drops one
 
-When the user drops a rule with nothing in its place ("no more tables on
-Project Example"), find the note's id with `search` and
-`include: ["style_notes"]`: on the page itself for a page rule, and on a page
-the rule reaches for a collection or library rule, which is listed on each
-page it applies to. Then call `update_style_note` with that id and
-`action: "retract"`.
+When the user no longer wants pages written some way, with nothing in its
+place ("no more tables on Project Example"), a style note may be asking for
+it, and stays in force until it is retracted. You see one only by looking, so
+before you answer, `search` with `include: ["style_notes"]`: on the page itself
+for a page rule, and on a page the rule reaches for a collection or library
+rule, which is listed on each page it applies to. A retraction ends the note on
+every page it reaches, so read its `applies_from` and `include_subpages`, which
+say how far that is, before you call anything:
+
+- When the note reaches more pages than the user named, such as a collection
+  note when they named one page, do not retract it yet. Say which pages it
+  covers and ask whether to end it on all of them.
+- When it reaches only the pages the user named, call `update_style_note` with
+  that note's id and `action: "retract"`.
+- When no note asks for it, retract nothing and say so. If what the user said
+  is a standing instruction, save it as a new note.
+
 A changed rule is a new note with `supersedes`, not a retraction.
 
 ### What saving does
