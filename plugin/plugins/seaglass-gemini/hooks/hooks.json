@@ -12,18 +12,6 @@
         ]
       }
     ],
-    "AfterAgent": [
-      {
-        "hooks": [
-          {
-            "name": "seaglass-transcript-flush",
-            "type": "command",
-            "command": "bash \"${extensionPath}${/}hooks${/}transcript-flush.sh\" gemini",
-            "timeout": 30000
-          }
-        ]
-      }
-    ],
     "SessionEnd": [
       {
         "hooks": [

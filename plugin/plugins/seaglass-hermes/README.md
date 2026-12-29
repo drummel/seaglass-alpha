@@ -38,9 +38,6 @@ The plugin runs no `seaglass` CLI and registers no hooks.
 
 ## Not supported on Hermes yet
 
-- **Transcript capture.** The Claude Code plugin uploads the session transcript
-  file. Hermes keeps its transcript in its own database, not a file the CLI can
-  read, so there is nothing to upload yet.
 - **Per-turn recall.** Nothing is injected after the first turn. The agent searches
   Seaglass with the connector's `search` tool when it needs to.
 
