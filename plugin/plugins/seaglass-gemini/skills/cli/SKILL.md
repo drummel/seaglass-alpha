@@ -10,9 +10,11 @@ The `seaglass` binary drives the same Seaglass backend as the MCP tools. It is
 the path for this session when the session context says the CLI is the
 transport; reach for it too when you have a shell and the MCP tools are not
 loaded, when a scripted loop is cheaper than a tool call per item, or when a body
-is large enough to want `--via-upload`. The core rules apply unchanged, and each
-flag follows the rule written on the tool argument it spells; this skill only
-maps those decisions onto commands. It is not a second set of rules.
+is large enough to want `--via-upload`. The core rules apply unchanged: they are
+in the main Seaglass skill (load it if it is not in context) or, for a client
+without skills, the `seaglass_system_guidance` prompt. Each flag follows the rule
+written on the tool argument it spells; this skill only maps those decisions onto
+commands. It is not a second set of rules.
 
 Every command below takes `--json`; use it, and read the shapes described at
 the end.
@@ -44,10 +46,9 @@ command line you would run.
 -- `**search** (seaglass)`, `seaglass:search`, a `<tool_call>` block -- reads
 like work and is not work: nothing runs, no result comes back, and the user is
 left with a label instead of an answer. Asked what is known about a topic, the
-read is `seaglass search "<topic>" --json`, run or offered. If you cannot run
-it, say so and give the user the line to run.
+read is `seaglass search "<topic>" --json`, run or offered.
 
-| The decision the skill calls for | The command line it is here |
+| The decision the main skill calls for | The command line it is here |
 |---|---|
 | Read: recall, "what do we know about X" | `seaglass search "X" --json` |
 | Write a fact | `seaglass memory store --page ... --content "..." --json`, with `--library` when you can write to more than one library |
@@ -56,10 +57,6 @@ it, say so and give the user the line to run.
 | Correct a fact with the right one | `seaglass search "X" --json`, then `seaglass memory store ... --supersedes memory_... --json` |
 | Retract a fact nothing replaces | `seaglass memory update memory_... --action retract --note "..." --json` |
 | Save a style note | `seaglass style-note store --scope page --page "X" --content "..." --json`; if it lists notes in force, save nothing when one already says it, else resend with `--supersedes snote_...` or `--beside` |
-
-The skill decides *whether* an operation is called for and *what* goes in it;
-this table only says what it looks like once it is. The rest of this skill
-expands each row.
 
 ## Setup and auth
 
@@ -71,18 +68,17 @@ Two failure modes:
   wants the CLI, it installs with `curl -fsSL https://raw.githubusercontent.com/drummel/seaglass-alpha/main/cli/install.sh | bash`
   and then signs in (below); mention that once, when it matters, and do not retry
   in a loop.
-- **Exit code 5 from any command, or `seaglass whoami` non-zero**: installed
-  but not authenticated. When the Seaglass MCP tools are connected, call
-  `cli_handoff` and run the `seaglass auth redeem <code>` command it returns:
-  no browser, and nothing for the user to approve. Without the tools, reply
-  with the offer at once, without first probing with `seaglass auth status` or
-  `whoami` (the exit code already says what is wrong): offer to
-  run `seaglass auth login` for the user rather than only describing it: say
-  what it does and ask once, then run it on yes. It opens a browser and blocks
-  until the user approves, so confirm before firing it. Either way the bearer
-  token is cached at `~/.config/seaglass/token`, and every later `seaglass`
-  call picks it up: rerun the command that failed, once. For a non-default
-  deployment they `export SEAGLASS_URL=https://...` before logging in.
+- **Exit code 5 from any command**: installed but not authenticated. Recover as
+  the exit-5 row under [Exit codes](#exit-codes) says. The `cli_handoff` route
+  needs no browser and nothing from the user. When the route is
+  `seaglass auth login`, reply with the offer at once, without first probing
+  with `seaglass auth status` or `whoami` (the exit code already says what is
+  wrong): offer to run `seaglass auth login` for the user rather than only
+  describing it, say what it does and ask once, then run it on yes. It opens a
+  browser and blocks until the user approves, so confirm before firing it.
+  Either way the bearer token is cached at `~/.config/seaglass/token`, and every
+  later `seaglass` call picks it up. For a non-default deployment they
+  `export SEAGLASS_URL=https://...` before logging in.
 
 `SEAGLASS_TOKEN` exists as a CI / non-interactive fallback (the env var wins
 over the cached file). Mention it only if the user asks about scripted or
@@ -90,15 +86,16 @@ headless auth, or when `auth redeem` prints that it is set: then the saved
 token is shadowed until it is unset.
 
 ```bash
-seaglass auth login              # opens a browser; ask the user first, then run on yes
-seaglass auth redeem <code>      # no browser: the code comes from the cli_handoff tool
+seaglass auth login              # opens a browser; ask the user first
+seaglass auth redeem <code>      # the code comes from the cli_handoff tool
 ```
 
-To verify the setup is live, run **one** of these, at most once per session:
+To check that Seaglass is connected, run `seaglass session start --json` (below):
+it exits 0 only when the server answers with the session. To see which token and
+URL the CLI is using, which says nothing about the connection:
 
 ```bash
-seaglass auth status   # where the active token comes from + the URL
-seaglass whoami        # round-trips an MCP initialize through the token
+seaglass auth status
 ```
 
 ## Orientation: `seaglass session start`
@@ -111,17 +108,13 @@ Starts the session: the user's profile (the same markdown as
 `seaglass://profile`), their preferences and custom instructions, and any setup
 step, as the `start_session` tool returns them. When the `SessionStart` hook
 named the CLI as this session's transport, it already ran this, so re-run it
-only for a fresh fetch. When the user asks that nothing from this chat be saved,
+only for a fresh fetch or to check the connection. When the user asks that nothing from this chat be saved,
 run it with `--off-the-record`: every later store in the chat is then refused,
 until they ask you to save again and you run it with `--on-the-record`. `seaglass me` prints the profile alone. Neither is a gate
 in front of a read: if the user's first message asks about a person, project or
 topic, go straight to `seaglass search`.
 
 ## Read: `seaglass search`
-
-This is the read. A question about a named person, project or topic is answered
-by running this command and reading its JSON, not by naming `search` in prose
-and not from memory.
 
 ```bash
 seaglass search "<query>" --json
@@ -169,12 +162,11 @@ seaglass memory store --library "<library>" \
 - `--library` is the `library` argument: the library the write belongs in, by
   its slug from the map `seaglass session start` prints, or `handle/slug` when
   that map names libraries that way. Pick the library whose collections
-  describe what you are writing; a new page is created there, and `--page` is
-  looked up only there. When what you are writing could belong in more than
-  one library or account on that map, ask the user which before you run the
-  write (core rule 13). Leave it out only when you can write to a single
-  library: with more than one, the write exits 2 and names them, and you ask
-  the user which one before rerunning with `--library`.
+  describe what you are writing; if it could belong in more than one, ask the
+  user first (core rule 13). A new page is created there, and `--page` is looked
+  up only there. Leave it out only when you can write to a single library: with
+  more than one, the write exits 2 and names them, and you ask the user which
+  one before rerunning with `--library`.
 - `--content` (or `--stdin`, or `--file`) is the `content` argument.
 - `--source-kind` fills `source_origin`; it defaults to `conversation`, so
   pass it only for another origin (`paste` for text the user pasted).
@@ -381,9 +373,8 @@ MCP-only.
 ```
 
 A non-zero exit from `memory store` / `document store`, or a response without
-`success: true`, means the fact is NOT in Seaglass, and you report it the way
-the core rules say to report a write that did not land. Every state-changing
-response carries the same `receipt` the tools return.
+`success: true`, means the fact is NOT in Seaglass: report it as core rule 8
+says. Every state-changing response carries the same `receipt` the tools return.
 
 `seaglass reconsolidate` in analysis mode returns `mode: analysis`,
 `diagnosis`, `sub_identities`, `suggested_resolutions` and a
@@ -396,7 +387,7 @@ response carries the same `receipt` the tools return.
 | 0 | success | continue |
 | 1 | generic failure (a changed command will not fix it) | read stderr; an HTTP 5xx is retried once (core rule 8), nothing else is |
 | 2 | usage error: the command line is wrong (a flag missing, unknown, or with a bad value; a `--type` to add; a heading the page lacks; a `--library` to name, or one you cannot use), and stderr names the fix | fix the command as stderr says (`seaglass <cmd> --help`), rerun once |
-| 3 | not found (`search` returned `no_match`, or a named page or resource does not exist) | answering the user, tell them honestly and do not fabricate; searching before a write, run the write; a write that exits 3 failed, so say so first |
+| 3 | not found (`search` returned `no_match`, or a named page or resource does not exist) | a read: do as `no_match` under [Read](#read-seaglass-search) says; a write that exits 3 failed (core rule 8) |
 | 4 | resolution required (ambiguous page reference) | ask the user the clarification question shown in stderr / `--json` data |
 | 5 | auth failure (token missing, revoked, or invalid) | With the Seaglass MCP tools connected: call the cli_handoff tool, then run `seaglass auth redeem <code>` with the code it returns. Without them: run `seaglass auth login`, which opens a browser for the user to approve. Then rerun the failed command once. Never loop. |
 
@@ -413,6 +404,6 @@ A host denial with no exit code is core rule 11.
 ## You never author command output
 
 A command has run only when you ran it and received its output. If you cannot
-run commands here, propose the command and stop; let the user run it and paste
-the result back. Never write out a result you did not receive, not as an
+run commands here, say so, propose the command and stop; let the user run it and
+paste the result back. Never write out a result you did not receive, not as an
 illustration and not in a transcript-shaped block.
