@@ -1,6 +1,7 @@
 ---
-name: seaglass-memory
-description: Read and write the user's persistent memory. Use when the user references a person, project, topic, or past decision ("what do we know about X", "remind me where that landed"), states a durable fact, decision, preference, or correction worth keeping, asks you to remember or save something, corrects something already stored, pastes something to keep, says two people or things are mixed up, or is wrapping up a session.
+name: guide
+description: Read and write the user's persistent memory in Seaglass. Use when the user references a person, project, topic, or past decision ("what do we know about X", "remind me where that landed"), states a durable fact, decision, preference, or correction worth keeping, asks you to remember or save something, corrects something already stored, pastes something to keep, says two people or things are mixed up, or is wrapping up a session.
+user-invocable: false
 ---
 
 # Seaglass memory skill
@@ -23,6 +24,15 @@ setup step still open: context for the work the user asked for. Mention the
 call or not, as with any other tool. Use the date it returns for anything
 time-bound; never guess the date. While a setup step is open, setup is not
 finished: never tell the user it is, and when setup comes up, offer the step.
+On the CLI transport the SessionStart hook has already run
+`seaglass session start`.
+
+The Seaglass tools (`search`, `store_memory`, and the rest) are the default path.
+When the session context says the `seaglass` CLI is the transport for this
+session, run the operations as `seaglass` commands instead, as the
+`cli` skill spells them. The rules below are the same on both paths;
+only the spelling changes. If the command is not found, do that one operation
+over the tools and say so once.
 
 ## Core rules
 
@@ -260,6 +270,15 @@ saying what that image adds. A document takes several.
 For an image at a public URL, pass `url`. For a local image file you need a
 shell; with none, say the file was not attached and that you need a public URL.
 
+Send a file with the CLI first, as the `cli` skill sets out:
+
+```bash
+seaglass image attach memory_01HX... --library "<library>" --file ./floor-plan.png \
+  --description "Floor plan of the ground floor, kitchen marked in red" --json
+```
+
+If the command is not found or not signed in, use the link below.
+
 For a link, call `attach_image` with the `target_id` and `description` and no
 `url`. Nothing is attached yet: the result has an `upload_command`. Put the
 file's path in it and run it in the shell. Its answer is the receipt, so report
@@ -278,14 +297,16 @@ record.
 
 ## Commands
 
-`/recall` loads context for a topic on request, and `/status` says whether this
-client is connected.
+The user can type `/search` to look something up in Seaglass, `/store` to save
+the text after it, and `/status` to check whether this client is connected.
+Claude Code puts the plugin's name in front of each, as its menu shows.
 
 ## If the Seaglass tools aren't available (or a call comes back unauthenticated)
 
 The Seaglass connector carries the tools.
-In Claude Code the plugin registers it; in Claude Desktop and claude.ai, adding
-the plugin does not add the connector to the user's Claude account.
+In Claude Code and Codex the plugin registers it; in Claude Desktop and
+claude.ai, adding the plugin does not add the connector to the user's Claude
+account.
 When the tools (`search`, `store_memory`, `store_document`, `update_memory`,
 `reconsolidate_memory`) are not loaded, the connector was never added or never
 approved in this client; when a call returns an unauthenticated or
@@ -294,10 +315,12 @@ connector sign-in, not a Seaglass command.
 Give the one line for the client you are running in:
 
 - **Claude Code:** run `/mcp`, pick
-  `plugin:seaglass-memory-stg:seaglass-stg`,
-  choose **Authenticate**, and approve in the browser; the tools load on the
-  next turn. If `/mcp` does not list it, reinstall or re-enable the Seaglass
-  Memory plugin.
+  `plugin:seaglass:seaglass-stg`, choose
+  **Authenticate**, and approve in the browser; the tools load on the next
+  turn. If `/mcp` does not list it, reinstall or re-enable the Seaglass plugin.
+  If that does not bring it back, add the connector with
+  `claude mcp add --transport http seaglass-stg https://api-stg.seaglassai.com/mcp`
+  and then Authenticate.
 - **Claude Desktop, claude.ai:** have the user open Customize, then
   Plugins, then Seaglass, click **Connect** on its page, approve in the
   browser, and start a new chat. If the plugin's page shows no Connect, have
@@ -311,6 +334,10 @@ Give the one line for the client you are running in:
   `https://api-stg.seaglassai.com/mcp`.
   Give the link in Claude Desktop and claude.ai only; in any other client it
   is the wrong fix.
+- **Codex:** run `codex mcp login seaglass-stg` (or click
+  Authenticate).
+- **Gemini CLI:** run `/mcp auth seaglass-stg` and approve
+  in the browser.
 
 Handling notes:
 
@@ -324,5 +351,9 @@ Handling notes:
 - **Non-default deployment:** the connector URL is fixed by the plugin; a
   different Seaglass deployment is a different connector, added from that
   deployment's Connect page.
+- **You have a shell but no tools?** The `seaglass` CLI drives the same backend
+  with its own credential; the `cli` skill covers signing it in.
+- **Connected through `seaglass bridge`?** The bridge uses the CLI's credential,
+  not the client's, so the fix is `seaglass auth login`.
 
 If the tools are available, ignore this section.
