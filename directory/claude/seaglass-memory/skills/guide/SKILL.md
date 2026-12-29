@@ -294,10 +294,12 @@ record.
 
 When the user asks how to do something in Seaglass that this skill does not
 cover (billing, inviting a member, where a setting is), the user docs answer it.
-https://stg.seaglassai.com/docs.md lists them, each with its own address:
-open the one that fits, answer from it, and give the user the web address at its
-top. When you cannot read it, give them https://stg.seaglassai.com/docs,
-not steps you have not read.
+Call `search_user_docs` with two or three key words from their question, answer
+from the section that fits and give its link. When the excerpt is not enough,
+open that address with `.md` in place of any `#` and what follows it. Without
+the tool, start from https://stg.seaglassai.com/docs.md, which lists every
+doc. When you cannot read the doc, give the user its link, not steps you have
+not read.
 
 ## Commands
 
