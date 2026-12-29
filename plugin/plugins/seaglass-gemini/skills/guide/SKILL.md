@@ -306,6 +306,15 @@ yet; never guess from the URL.
 An outside service checks each image, so do not attach one the user put off the
 record.
 
+## Questions about Seaglass itself
+
+When the user asks how to do something in Seaglass that this skill does not
+cover (billing, inviting a member, where a setting is), the user docs answer it.
+https://stg.seaglassai.com/docs.md lists them, each with its own address:
+open the one that fits, answer from it, and give the user the web address at its
+top. When you cannot read it, give them https://stg.seaglassai.com/docs,
+not steps you have not read.
+
 ## Commands
 
 The user can type `/search` to look something up in Seaglass, `/store` to save
