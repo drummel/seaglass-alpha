@@ -4,12 +4,12 @@
 # PLUGIN_DATA), and Cursor, Gemini CLI, Antigravity and Grok Build, whose hooks
 # files pass `cursor`, `gemini`, `agy` or `grok` as the first argument.
 #
-# Persists per-session state under the plugin data dir, pins CLI/stdio write
-# attribution on Claude, and states the session's transport as model-visible
-# SessionStart context: a signed-in CLI means CLI mode (the transport line, and
-# what `seaglass session start` prints: the profile, the resume briefing and a first chat's welcome); anything else means the Seaglass tools, with a
-# pointer to start_session and, once ever, the CLI install offer. It
-# never blocks the session.
+# Pins CLI/stdio write attribution on Claude, and states the session's transport
+# as model-visible SessionStart context: a signed-in CLI means CLI mode (the
+# transport line, and what `seaglass session start` prints: the profile, the
+# resume briefing and a first chat's welcome); anything else means the Seaglass
+# tools, with a pointer to start_session and, once ever, the CLI install offer.
+# It never blocks the session.
 set -uo pipefail
 SG_HOOK_HOST="${1:-}"
 . "${BASH_SOURCE[0]%/*}/lib/runtime.sh"
@@ -49,9 +49,7 @@ SESSION_ID="$(sg_session_id "$INPUT_JSON")"
 # the writable CLAUDE_ENV_FILE carries SEAGLASS_CLIENT_SESSION_ID to the CLI +
 # stdio shim (forwarded as the x-seaglass-client-session header; the API
 # branches on it). Codex has no writable env file, so per-write CLI attribution
-# there is deferred (the MCP connector carries session identity server-side);
-# the id still lands in session state for the transcript hooks.
-sg_state_set "$SESSION_ID" client-session "$SESSION_ID"
+# there is deferred (the MCP connector carries session identity server-side).
 if [[ -n "$SESSION_ID" ]] && sg_is_claude_host; then
     printf 'export SEAGLASS_CLIENT_SESSION_ID=%q\n' "$SESSION_ID" >>"$CLAUDE_ENV_FILE"
 fi
@@ -60,25 +58,6 @@ fi
 # throwaway server session, and every write in the chat read as unstarted.
 if [[ -n "$SESSION_ID" ]]; then
     export SEAGLASS_CLIENT_SESSION_ID="$SESSION_ID"
-fi
-
-# Resolve the transcript-capture opt-in once and pin it into per-session state
-# so the per-turn Stop/PreCompact hooks (AfterAgent on Gemini) no-op without a
-# network round trip. Default off on any failure. On Claude, also mirror to
-# CLAUDE_ENV_FILE (the original fast path); the state file is the cross-host
-# source of truth. Cursor, Antigravity and Grok Build stay off: their transcript
-# formats have not been checked against the upload, and their hooks files
-# register no per-turn flush. Gemini's uploads name its own format
-# (sg_transcript_format).
-if sg_is_cursor_host || sg_is_agy_host || sg_is_grok_host; then
-    sg_state_set "$SESSION_ID" capture off
-elif command -v seaglass >/dev/null 2>&1; then
-    CAPTURE="$(sg_with_timeout 10 seaglass session transcript-config 2>/dev/null || echo off)"
-    [[ "$CAPTURE" == "on" ]] || CAPTURE="off"
-    sg_state_set "$SESSION_ID" capture "$CAPTURE"
-    if sg_is_claude_host; then
-        printf 'export SEAGLASS_TRANSCRIPT_CAPTURE=%s\n' "$CAPTURE" >>"$CLAUDE_ENV_FILE"
-    fi
 fi
 
 # The installer URL is filled in per distribution channel at publish time; an
@@ -104,12 +83,11 @@ ORIENT="Seaglass is on its tools in this session. At the start of a conversation
 # names start_session, so the tools are the transport whatever the CLI's state.
 # The CLI branch below would contradict that, and none of these hosts has an
 # env file to carry the session id to the agent's own CLI calls, so their
-# writes would land outside the session this hook started. No CLI offer either:
-# on Cursor, Antigravity and Grok Build the transcript capture it carries is not
-# wired up, and on Gemini the capture above already runs whenever a
-# signed-in CLI is present. On Antigravity this also keeps the hook's stdout to
-# the one JSON object its strict parser accepts; the plugin's rule, not this
-# line, says how to reach the lazily loaded tools, so that is said once.
+# writes would land outside the session this hook started. No CLI offer either,
+# since the CLI would not be the transport. On Antigravity this also keeps the
+# hook's stdout to the one JSON object its strict parser accepts; the plugin's
+# rule, not this line, says how to reach the lazily loaded tools, so that is
+# said once.
 if sg_is_cursor_host || sg_is_gemini_host || sg_is_agy_host || sg_is_grok_host; then
     emit "$ORIENT"
     exit 0

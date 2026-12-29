@@ -12,7 +12,7 @@ One plugin, `seaglass`, does the whole job. It bundles:
 - **Three commands** you type: `/seaglass:status` reports whether this client is actually connected to Seaglass and, if not, the one step that connects it; `/seaglass:search <text>` looks something up; `/seaglass:store <text>` saves the text after it. (`/seaglass:recall` and `/seaglass:checkpoint` are deprecated: use `search` and `store`.)
 - **Session lifecycle hooks** (Claude Code, and any host that runs command hooks) — `SessionStart` states before the first turn whether the CLI or the tools are this session's transport: on the tools it tells the agent to call `start_session` first, and with a signed-in CLI it runs `seaglass session start` and injects what it prints (the profile, the resume briefing, a first chat's welcome and any setup step); `SessionEnd` closes the `sessions` row server-side. Hosts that ignore hooks still get the skills and the connector; `/seaglass:status` starts the session there on request.
 
-The hooks shell out to the `seaglass` CLI, so the CLI is the plugin's second, optional prerequisite: without it the connector still works and the profile and resume briefing still arrive over MCP through `start_session`, but there is no automatic profile injection, and no transcript capture when the server turns it on.
+The hooks shell out to the `seaglass` CLI, so the CLI is the plugin's second, optional prerequisite: without it the connector still works and the profile and resume briefing still arrive over MCP through `start_session`, but there is no automatic profile injection.
 
 **Just want the connector?** You do not need the plugin at all. Add your Seaglass server's connector URL (`<server>/mcp`) as a custom connector in claude.ai, Claude Desktop, Cursor, or Claude Code, approve in the browser, and `search` works. The Add an agent page in the Seaglass web app (Your agents, then Add) has one-click buttons and copyable recipes for every client.
 
@@ -138,7 +138,7 @@ The same plugin installs on ChatGPT/Codex from its plugin surface. One repo ship
 2. **Trust the hooks.** Installing a plugin does not trust its executable hooks. Open `/hooks`, review the Seaglass session hooks, and trust them, otherwise they stay skipped.
 3. **Authenticate the connector** the first time a memory tool is used: run `codex mcp login seaglass-stg` (or click Authenticate) and approve in the browser. The token is managed by Codex; no token lives in any config file.
 
-Hooks fire on Codex's `SessionStart`, `SessionEnd`, `Stop`, and `PreCompact` — both manifests point at the same `hooks/hooks.json`, which declares all four. A session that dies without its `SessionEnd` hook running stays open on the server; nothing closes a session for being idle. Install the CLI (`curl -fsSL https://raw.githubusercontent.com/drummel/seaglass-alpha/main/cli/install.sh | bash`) and authenticate it (`seaglass auth login`) for the hooks and the shell path, exactly as on Claude Code.
+Hooks fire on Codex's `SessionStart` and `SessionEnd` — both manifests point at the same `hooks/hooks.json`, which declares both. A session that dies without its `SessionEnd` hook running stays open on the server; nothing closes a session for being idle. Install the CLI (`curl -fsSL https://raw.githubusercontent.com/drummel/seaglass-alpha/main/cli/install.sh | bash`) and authenticate it (`seaglass auth login`) for the hooks and the shell path, exactly as on Claude Code.
 
 ### Degraded mode
 
@@ -166,7 +166,7 @@ Then connect: open Cursor Settings, Tools & MCP, and click **Connect** next to `
 
 The plugin registers its own `seaglass` server. If you already added Seaglass with the web app's **Add to Cursor** button, remove one of the two entries in Tools & MCP, or the agent sees every tool twice.
 
-Cursor runs `sessionStart` and `sessionEnd` through `bash`, so the hooks need a `bash` on `PATH` (Windows without one skips them; the rule and the connector still work). Transcript capture is not wired up for Cursor yet.
+Cursor runs `sessionStart` and `sessionEnd` through `bash`, so the hooks need a `bash` on `PATH` (Windows without one skips them; the rule and the connector still work).
 
 ## Install in Grok Build
 
@@ -181,7 +181,7 @@ grok plugin install seaglass
 
 Then sign in: in `grok`, open `/mcps`, select `seaglass-stg` and authenticate, or run `grok mcp login seaglass-stg`, and approve Seaglass in the browser. Start a new chat so the agent sees the tools.
 
-Grok runs the session hooks through `bash`, so they need a `bash` on `PATH`. Transcript capture is not wired up for Grok Build.
+Grok runs the session hooks through `bash`, so they need a `bash` on `PATH`.
 
 ## Verifying the connection
 

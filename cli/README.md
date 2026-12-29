@@ -118,12 +118,11 @@ copy, so a run whose outcome is unknown is safe to repeat.
 
 `seaglass` POSTs JSON-RPC payloads to `${SEAGLASS_URL}/mcp` with the cached
 bearer token. Most subcommands wrap a single MCP tool call; `auth`, `install`,
-`update`, and the `session` / transcript commands speak to REST endpoints (all
-but `session start`, which calls the `start_session` tool). `me` (and
-`profile --render`) read the `seaglass://profile` resource; `profile` and
-`profile agents` read your profile and the agents connected to your account
-over REST. Profile *writes*, and each agent's own settings, live only in the
-web app.
+`update` and `session end` speak to REST endpoints, and `session start` calls
+the `start_session` tool. `me` (and `profile --render`) read the
+`seaglass://profile` resource; `profile` and `profile agents` read your profile
+and the agents connected to your account over REST. Profile *writes*, and each
+agent's own settings, live only in the web app.
 
 A write names its library with `--library`: its slug, or `handle/slug` when
 your libraries span more than one account (e.g. `example-corp/plans`). Leave it
