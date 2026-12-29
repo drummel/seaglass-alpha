@@ -160,8 +160,9 @@ touches it, send it again with `supersedes: []` to add it beside them.
 When the user no longer wants pages written some way, with nothing in its
 place ("no more tables on Project Example"), a style note may be asking for
 it, and stays in force until it is retracted. You see one only by looking, so
-before you answer, `search` with `include: ["style_notes"]`: on the page itself
-for a page rule, and on a page the rule reaches for a collection or library
+before you answer, `search` one page by its title, slug or ID with
+`include: ["style_notes"]` (a list of `results` never holds notes): the page
+itself for a page rule, and a page the rule reaches for a collection or library
 rule, which is listed on each page it applies to. A retraction ends the note on
 every page it reaches, so read its `applies_from` and `include_subpages`, which
 say how far that is, before you call anything:
@@ -171,6 +172,9 @@ say how far that is, before you call anything:
   covers and ask whether to end it on all of them.
 - When it reaches only the pages the user named, call `update_style_note` with
   that note's id and `action: "retract"`.
+- When that search returned the page itself with no `style_notes` field, you may
+  not edit that page, so its notes are not shown to you. Retract nothing, and
+  say that you cannot see its notes, not that there are none.
 - When no note asks for it, retract nothing and say so. If what the user said
   is a standing instruction, save it as a new note.
 
