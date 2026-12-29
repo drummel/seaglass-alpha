@@ -100,14 +100,8 @@ mark outdated and nothing to retire.
 
 ## Private content
 
-What the user's privacy marks mean and where a private record goes, beneath
-core rule 6.
-
-### When the user marks it
-
-"Off the record", "between us", "don't remember this", "keep this private": write
-nothing from what they marked (no memory, document or capture context), and if
-you mention it, say only that it was not saved.
+Store nothing the user marks off the record in a document or a capture context
+either (core rule 6). If you mention it, say only that it was not saved.
 
 ### When they mean the whole chat
 
