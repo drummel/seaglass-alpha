@@ -1,6 +1,7 @@
 ---
-name: seaglass-cli
-description: Drive the user's Seaglass memory with the `seaglass` command-line tool instead of the Seaglass MCP tools. Use when the session context says the `seaglass` CLI is the transport, or when you have a shell but the Seaglass tools are not loaded. It maps each memory operation onto a command; the rules for when to read and write are in the seaglass-memory skill.
+name: cli
+description: Drive the user's Seaglass memory with the `seaglass` command-line tool instead of the Seaglass MCP tools. Use when the session context says the `seaglass` CLI is the transport, or when you have a shell but the Seaglass tools are not loaded. It maps each memory operation onto a command; the rules for when to read and write are in the guide skill.
+user-invocable: false
 ---
 
 # The `seaglass` CLI: the same operations over a shell
@@ -231,7 +232,7 @@ memory takes one image and a document several.
 Where the CLI is signed in it is the way to attach a local file, even in a chat
 that otherwise writes through the Seaglass tools. It takes only a file: an image at
 a public URL goes to `attach_image`. When to attach an image, how to word its
-description and which images to leave out are in the seaglass-memory skill's
+description and which images to leave out are in the main Seaglass skill's
 "Attaching an image"; they hold here unchanged.
 
 - `--description` is required and is the `description` argument: search and page
@@ -298,7 +299,7 @@ seaglass page history "Ada Example" --json
 ## Style notes: `seaglass style-note ...`
 
 A style note says how pages are written; when one is called for, and what to
-do with the notes in force, is the seaglass-memory skill's. A first
+do with the notes in force, is the main Seaglass skill's. A first
 `style-note store` without `--supersedes` or `--beside`, where notes are
 already in force there, saves nothing, lists them with their ids and exits
 2; the refusal's `supersedes []` is `--beside`.

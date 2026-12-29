@@ -13,9 +13,11 @@ web app.
   `https://api-stg.seaglassai.com/mcp`. It is the only endpoint the plugin calls.
   You sign in to Seaglass in your browser the first time Claude connects; the
   plugin stores no credential of its own.
-- **Three skills**: `seaglass-memory` (when to search and when to save),
-  `recall` (load what Seaglass holds on a topic, when you ask) and `status`
-  (whether this client is connected, and the one step to fix it if not).
+- **Three commands**: `search` (look something up in Seaglass), `store` (save
+  the text after it) and `status` (whether this client is connected, and the
+  one step to fix it if not). A fourth, `recall`, is deprecated: use `search`.
+- **One skill Claude reads by itself**: `guide` (when to search and when to
+  save).
 
 The plugin contains no hooks, scripts or binaries, and runs nothing on your
 machine.

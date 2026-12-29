@@ -1,6 +1,7 @@
 ---
-name: seaglass-memory
-description: Read and write the user's persistent memory. Use when the user references a person, project, topic, or past decision ("what do we know about X", "remind me where that landed"), states a durable fact, decision, preference, or correction worth keeping, asks you to remember or save something, corrects something already stored, pastes something to keep, says two people or things are mixed up, or is wrapping up a session.
+name: guide
+description: Read and write the user's persistent memory in Seaglass. Use when the user references a person, project, topic, or past decision ("what do we know about X", "remind me where that landed"), states a durable fact, decision, preference, or correction worth keeping, asks you to remember or save something, corrects something already stored, pastes something to keep, says two people or things are mixed up, or is wrapping up a session.
+user-invocable: false
 ---
 
 # Seaglass memory skill
@@ -29,7 +30,7 @@ On the CLI transport the SessionStart hook has already run
 The Seaglass tools (`search`, `store_memory`, and the rest) are the default path.
 When the session context says the `seaglass` CLI is the transport for this
 session, run the operations as `seaglass` commands instead, as the
-`seaglass-cli` skill spells them. The rules below are the same on both paths;
+`cli` skill spells them. The rules below are the same on both paths;
 only the spelling changes. If the command is not found, do that one operation
 over the tools and say so once.
 
@@ -269,7 +270,7 @@ saying what that image adds. A document takes several.
 For an image at a public URL, pass `url`. For a local image file you need a
 shell; with none, say the file was not attached and that you need a public URL.
 
-Send a file with the CLI first, as the `seaglass-cli` skill sets out:
+Send a file with the CLI first, as the `cli` skill sets out:
 
 ```bash
 seaglass image attach memory_01HX... --library "<library>" --file ./floor-plan.png \
@@ -296,9 +297,9 @@ record.
 
 ## Commands
 
-`/checkpoint` captures what a long session produced in one pass.
-`/recall` loads context for a topic on request, and `/status` says whether this
-client is connected.
+The user can type `/search` to look something up in Seaglass, `/store` to save
+the text after it, and `/status` to check whether this client is connected.
+Claude Code puts the plugin's name in front of each, as its menu shows.
 
 ## If the Seaglass tools aren't available (or a call comes back unauthenticated)
 
@@ -351,7 +352,7 @@ Handling notes:
   different Seaglass deployment is a different connector, added from that
   deployment's Connect page.
 - **You have a shell but no tools?** The `seaglass` CLI drives the same backend
-  with its own credential; the `seaglass-cli` skill covers signing it in.
+  with its own credential; the `cli` skill covers signing it in.
 - **Connected through `seaglass bridge`?** The bridge uses the CLI's credential,
   not the client's, so the fix is `seaglass auth login`.
 

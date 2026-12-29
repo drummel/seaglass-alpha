@@ -6,11 +6,11 @@ One plugin, `seaglass`, does the whole job. It bundles:
 
 - **The remote memory connector** — the plugin declares Seaglass's hosted MCP endpoint (`<server>/mcp`), and the host runs its own browser sign-in for it (the Claude chat apps add the connector separately, see [below](#install-in-claude-desktop-and-claudeai)). No local process, no token to copy. This is the full agent-facing tool surface: starting a session (`start_session`, the first call of every session, which returns the user's profile, preferences and any setup step), reading (`search`), writing (`store_memory`, `store_document`), retiring and redacting (`update_memory`), reconsolidating (`reconsolidate_memory`), reading a page's edit history (`get_page_history`),
   and, while the server's transcript capture is on (it is off for now), tracing back through past sessions (`search_sessions`, `read_session`).
-- **The capture skill** (`seaglass-memory`) — teaches Claude when and how to read and write memories from conversation signals,
+- **The guide skill** (`guide`) — teaches Claude when and how to read and write memories from conversation signals,
   how to correct what memory holds, and how to handle private content.
-- **The CLI skill** (`seaglass-cli`): it maps the same operations onto the `seaglass` CLI for shell-capable clients (the token-cheap path; see [Tools / commands](#tools--commands)). It loads when the session's transport is the CLI, or when the agent has a shell and no Seaglass tools.
-- **A `/seaglass:status` command** — reports whether this client is actually connected to Seaglass and, if not, the one step that connects it.
-- **Session lifecycle hooks** (Claude Code, and any host that runs command hooks) — `SessionStart` states before the first turn whether the CLI or the tools are this session's transport: on the tools it tells the agent to call `start_session` first, and with a signed-in CLI it runs `seaglass session start` and injects what it prints (the profile, the resume briefing, a first chat's welcome and any setup step); `SessionEnd` closes the `sessions` row server-side. Hosts that ignore hooks fall back to the `/recall` and `/checkpoint` skills.
+- **The CLI skill** (`cli`): it maps the same operations onto the `seaglass` CLI for shell-capable clients (the token-cheap path; see [Tools / commands](#tools--commands)). It loads when the session's transport is the CLI, or when the agent has a shell and no Seaglass tools.
+- **Three commands** you type: `/seaglass:status` reports whether this client is actually connected to Seaglass and, if not, the one step that connects it; `/seaglass:search <text>` looks something up; `/seaglass:store <text>` saves the text after it. (`/seaglass:recall` and `/seaglass:checkpoint` are deprecated: use `search` and `store`.)
+- **Session lifecycle hooks** (Claude Code, and any host that runs command hooks) — `SessionStart` states before the first turn whether the CLI or the tools are this session's transport: on the tools it tells the agent to call `start_session` first, and with a signed-in CLI it runs `seaglass session start` and injects what it prints (the profile, the resume briefing, a first chat's welcome and any setup step); `SessionEnd` closes the `sessions` row server-side. Hosts that ignore hooks still get the skills and the connector; `/seaglass:status` starts the session there on request.
 
 The hooks shell out to the `seaglass` CLI, so the CLI is the plugin's second, optional prerequisite: without it the connector still works and the profile and resume briefing still arrive over MCP through `start_session`, but there is no automatic profile injection, and no transcript capture when the server turns it on.
 
@@ -77,7 +77,7 @@ claude mcp add --transport stdio seaglass -- seaglass bridge
 
 ### Upgrading from the `seaglass-cli` plugin
 
-The marketplace used to ship a second plugin, `seaglass-cli`, that taught the CLI path on its own. That teaching now lives inside `seaglass`, as its `seaglass-cli` skill, so one install covers both. If you installed it:
+The marketplace used to ship a second plugin, `seaglass-cli`, that taught the CLI path on its own. That teaching now lives inside `seaglass`, as its `cli` skill, so one install covers both. If you installed it:
 
 ```bash
 claude plugin uninstall seaglass-cli@seaglass-memory
@@ -96,7 +96,7 @@ claude plugin uninstall seaglass@seaglass-memory-stg
 
 ### Plugin (recommended on paid plans)
 
-Open **Customize**, then **Plugins**, click **+** under Personal plugins, choose **Add marketplace** and enter the marketplace's GitHub repository (`drummel/seaglass-alpha`), then install `seaglass`. Adding the plugin does not add its connector to your Claude account: on the plugin's page, click **Connect** (in the header, or on the Seaglass row under **Connectors**) and approve in the browser. If you don't see it, connect Seaglass under **Customize**, then **Connectors**, or, if it isn't listed there, open https://get-stg.seaglassai.com/claude, which opens the add-connector dialog with Seaglass filled in. Skills load on the web and in the Desktop Chat tab; neither runs command hooks, so they use `/recall` and `/checkpoint` instead.
+Open **Customize**, then **Plugins**, click **+** under Personal plugins, choose **Add marketplace** and enter the marketplace's GitHub repository (`drummel/seaglass-alpha`), then install `seaglass`. Adding the plugin does not add its connector to your Claude account: on the plugin's page, click **Connect** (in the header, or on the Seaglass row under **Connectors**) and approve in the browser. If you don't see it, connect Seaglass under **Customize**, then **Connectors**, or, if it isn't listed there, open https://get-stg.seaglassai.com/claude, which opens the add-connector dialog with Seaglass filled in. Skills load on the web and in the Desktop Chat tab; neither runs command hooks, so run the `status` command there to start the session yourself.
 
 ### Remote connector (no plugin)
 
@@ -204,7 +204,7 @@ For CI and other non-interactive contexts where `seaglass auth login` isn't viab
 
 ## Tools / commands
 
-The connector and the CLI drive the same backend over the same operations. The connector surfaces them as JSON-RPC tools; the CLI surfaces them as `seaglass` subcommands, taught by the `seaglass-cli` skill. The agent-facing surface is the same set either way:
+The connector and the CLI drive the same backend over the same operations. The connector surfaces them as JSON-RPC tools; the CLI surfaces them as `seaglass` subcommands, taught by the `cli` skill. The agent-facing surface is the same set either way:
 
 | MCP tool | CLI command | What |
 |---|---|---|

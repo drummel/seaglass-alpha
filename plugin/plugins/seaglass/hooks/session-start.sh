@@ -140,7 +140,7 @@ The \`seaglass\` CLI is installed but not signed in, so this session uses the Se
 fi
 
 # CLI mode: a signed-in CLI is the transport for this session.
-TRANSPORT="The \`seaglass\` CLI is signed in here, so it is the transport for this session: run the Seaglass operations as \`seaglass\` commands, as the \`seaglass-cli\` skill spells them."
+TRANSPORT="The \`seaglass\` CLI is signed in here, so it is the transport for this session: run the Seaglass operations as \`seaglass\` commands, as the Seaglass \`cli\` skill spells them."
 
 # The CLI's start_session: the profile, the preferences, any setup step, the
 # resume briefing of what this agent's other chats captured, a first chat's welcome, and the server
