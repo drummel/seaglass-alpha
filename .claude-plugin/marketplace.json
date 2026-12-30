@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Staging build (STG). Seaglass personal memory layer — keeps your AI tools in sync across Claude Code, Claude Desktop, Cursor, and OpenClaw.",
-    "version": "0.10.0"
+    "version": "0.10.1"
   },
   "plugins": [
     {

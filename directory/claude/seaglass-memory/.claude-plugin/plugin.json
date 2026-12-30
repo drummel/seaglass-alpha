@@ -1,6 +1,6 @@
 {
   "name": "seaglass-memory-stg",
-  "version": "0.10.0",
+  "version": "0.10.1",
   "displayName": "Seaglass Memory (STG)",
   "description": "Staging build (STG). Recall what you and your team decided before, and save what you state, from the Seaglass memory you sign in to.",
   "author": {
