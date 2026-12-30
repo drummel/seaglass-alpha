@@ -119,7 +119,7 @@ verify_checksum() {
 		return
 	fi
 	local expected actual
-	expected="$(grep " ${archive}\$" "${checksums}" | awk '{print $1}')"
+	expected="$(awk -v name="${archive}" '$2 == name {print $1}' "${checksums}")"
 	[[ -n "${expected}" ]] || fail "No checksum entry for ${archive}"
 	actual="$(cd "${dir}" && ${tool} "${archive}" | awk '{print $1}')"
 	[[ "${expected}" == "${actual}" ]] || fail "Checksum mismatch for ${archive}"
@@ -149,21 +149,22 @@ main() {
 	url="${base}/${archive}"
 	checksums_url="${base}/checksums.txt"
 
-	local tmp
-	tmp="$(mktemp -d)"
-	trap 'rm -rf "${tmp}"' EXIT
+	# Not local: the trap runs after main has returned, when a local is gone and
+	# `set -u` turns a finished install into exit 1.
+	WORK_DIR="$(mktemp -d)"
+	trap 'rm -rf "${WORK_DIR}"' EXIT
 
 	info "Downloading seaglass ${tag} (${TARGET_OS}/${TARGET_ARCH})"
-	download "${url}" "${tmp}/${archive}" || fail "Failed to download ${url}"
-	if download "${checksums_url}" "${tmp}/checksums.txt" 2>/dev/null; then
-		verify_checksum "${tmp}" "${archive}" "${tmp}/checksums.txt"
+	download "${url}" "${WORK_DIR}/${archive}" || fail "Failed to download ${url}"
+	if download "${checksums_url}" "${WORK_DIR}/checksums.txt" 2>/dev/null; then
+		verify_checksum "${WORK_DIR}" "${archive}" "${WORK_DIR}/checksums.txt"
 	else
 		info "checksums.txt not found; skipping verification."
 	fi
 
-	tar -xzf "${tmp}/${archive}" -C "${tmp}"
-	[[ -f "${tmp}/seaglass" ]] || fail "Archive did not contain a seaglass binary"
-	install -m 0755 "${tmp}/seaglass" "${INSTALL_DIR}/seaglass"
+	tar -xzf "${WORK_DIR}/${archive}" -C "${WORK_DIR}" || fail "Could not unpack ${archive}"
+	[[ -f "${WORK_DIR}/seaglass" ]] || fail "Archive did not contain a seaglass binary"
+	install -m 0755 "${WORK_DIR}/seaglass" "${INSTALL_DIR}/seaglass"
 
 	printf '\n  Installed seaglass %s to %s/seaglass\n\n' "${tag}" "${INSTALL_DIR}" >&2
 	case ":${PATH}:" in
