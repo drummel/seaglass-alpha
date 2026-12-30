@@ -23,7 +23,7 @@ This repository holds what you install to connect an AI tool to Seaglass: the pl
 - **Teaches the tool when to read and save.** The `guide` skill covers looking things up before answering, saving what you decide or ask it to remember, and leaving out what you say is off the record. You can also type `search` to look something up, `store` to save the text after it and `status` to check the connection (in Claude Code they run as `/seaglass:search` and so on), and the `cli` skill maps the same operations onto the command-line tool.
 - **Starts each chat with your context.** In Cursor, the always-on rule `rules/seaglass.mdc` has the agent call `start_session` at the start of a conversation about your work. In hosts that run session hooks, the hooks do the same and close the session when the chat ends.
 
-Seaglass sees what your AI tool sends in a call to a Seaglass tool. It does not read your files.
+Seaglass sees what your AI tool sends in a call to a Seaglass tool. When your AI tool attaches an image to a memory or document, Seaglass receives the image, or downloads it from the web address your tool gives, and sends it to an outside service for an automatic check before saving it. Seaglass does not read your other files.
 
 ## Install
 

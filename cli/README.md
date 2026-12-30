@@ -55,10 +55,11 @@ Run `seaglass --help`, or `seaglass <cmd> --help`, for the full surface
 values and default):
 `auth`, `search`, `memory`, `document`, `annotate`, `page`, `library`,
 `style-note`, `profile`, `session`, `reconsolidate`, `install`, `bridge`, `whoami`, `tools`,
-`update`, `me`, and `send-product-feedback`. `seaglass session start` is the first call
-of a session: it calls the server's `start_session` tool and prints the profile
-and any setup step (the plugin's `SessionStart` hook runs it when the CLI is
-signed in).
+`update`, `me`, and `send-product-feedback`.
+`image` attaches an image file, as described below.
+`seaglass session start` is the first call of a session: it calls the server's
+`start_session` tool and prints the profile and any setup step (the plugin's
+`SessionStart` hook runs it when the CLI is signed in).
 
 `seaglass library suggest` and `seaglass library suggest-changes` wrap the
 `suggest_library` and `suggest_collection_changes` tools: each saves a suggestion
